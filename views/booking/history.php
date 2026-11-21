@@ -15,9 +15,20 @@
                 <div class="history-item">
                     <img src="<?= htmlspecialchars($b['poster']) ?>" alt="<?= htmlspecialchars($b['movie_title']) ?>" class="history-poster">
                     <div class="history-info">
+                        <?php
+                        $pStatus = $b['payment_status'] ?? '';
+                        $badgeStyle = '';
+                        if ($pStatus === 'Chưa thanh toán' || ($b['status'] ?? '') === 'cancelled') {
+                            $badgeStyle = 'background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;';
+                        } elseif ($pStatus === 'Chờ thanh toán' || ($b['status'] ?? '') === 'pending') {
+                            $badgeStyle = 'background:#fef3c7;color:#d97706;border:1px solid #fcd34d;';
+                        } else {
+                            $badgeStyle = 'background:#dcfce7;color:#16a34a;border:1px solid #86efac;';
+                        }
+                        ?>
                         <div class="history-top">
                             <span class="ticket-code">#<?= htmlspecialchars($b['booking_code']) ?></span>
-                            <span class="status-badge"><?= htmlspecialchars($b['payment_status']) ?></span>
+                            <span class="status-badge" style="<?= $badgeStyle ?>"><?= htmlspecialchars($pStatus) ?></span>
                         </div>
                         <h3><?= htmlspecialchars($b['movie_title']) ?></h3>
                         <p><strong>🏢 Rạp:</strong> <?= htmlspecialchars($b['cinema_name']) ?> - <strong><?= htmlspecialchars($b['room_name']) ?></strong></p>

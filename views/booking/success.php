@@ -19,10 +19,6 @@
                 <p><strong>💳 Thanh toán:</strong> <?= htmlspecialchars($booking['payment_method']) ?> (<span class="status-paid"><?= htmlspecialchars($booking['payment_status']) ?></span>)</p>
                 <p><strong>💰 Tổng tiền:</strong> <span class="price-big"><?= number_format($booking['total_price'], 0, ',', '.') ?>đ</span></p>
             </div>
-            <div class="ticket-right">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=<?= urlencode($booking['booking_code']) ?>" alt="Ticket QR">
-                <small>Đưa mã QR này tại quầy soát vé</small>
-            </div>
         </div>
 
         <div class="success-actions">

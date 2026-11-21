@@ -6,6 +6,7 @@ $menu = [
     ['stats', '📈', 'Thống kê'],
     ['__group', 'Vận hành'],
     ['bookings', '🎟️', 'Đơn đặt vé'],
+    ['combo_orders', '🍿', 'Lịch sử đồ ăn'],
     ['showtimes', '🕒', 'Suất chiếu'],
     ['__group', 'Nội dung'],
     ['movies', '🎬', 'Phim'],
@@ -26,7 +27,7 @@ foreach ($menu as $item) {
         $pendingGroup = $item;
         continue;
     }
-    if (Auth::can($item[0])) {
+    if (Auth::can($item[0] === 'combo_orders' ? 'bookings' : $item[0])) {
         if ($pendingGroup) {
             $visible[] = $pendingGroup;
             $pendingGroup = null;
@@ -41,7 +42,7 @@ foreach ($menu as $item) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?: 'Quản trị') ?> - MOFLIX Admin</title>
-    <link rel="stylesheet" href="assets/admin.css?v=1">
+    <link rel="stylesheet" href="assets/admin.css?v=3">
 </head>
 <body>
 <div class="admin-shell">
@@ -91,7 +92,7 @@ foreach ($menu as $item) {
         </main>
     </div>
 </div>
-<script src="assets/admin.js?v=1"></script>
+<script src="assets/admin.js?v=2"></script>
 </body>
 </html>
 

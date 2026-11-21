@@ -26,8 +26,33 @@ class MailService {
             <div style='text-align: center; margin: 24px 0;'>
                 <span style='display: inline-block; padding: 14px 28px; font-size: 28px; font-weight: bold; letter-spacing: 8px; color: #ffffff; background: #1e293b; border: 2px solid #f58220; border-radius: 10px;'>{$safeOtp}</span>
             </div>
-            <p style='margin: 0 0 8px; color: #ef4444; font-size: 14px;'>⏱️ Mã này có hiệu lực trong vòng <strong>60 giây</strong>.</p>
+            <p style='margin: 0 0 8px; color: #ef4444; font-size: 14px;'>⏱️ Mã này có hiệu lực trong vòng <strong>5 phút</strong>.</p>
             <p style='margin: 0; color: #94a3b8; font-size: 13px;'>Vui lòng không chia sẻ mã này cho bất kỳ ai.</p>
+        </div>";
+
+        return $this->send($toEmail, $subject, $htmlBody);
+    }
+
+    /**
+     * Gửi email góp ý của khách hàng về hộp thư quản trị MOFLIX.
+     */
+    public function sendFeedbackEmail($fullname, $email, $phone, $content) {
+        $toEmail = 'quangminh07hp@gmail.com';
+        $safeName = htmlspecialchars($fullname, ENT_QUOTES, 'UTF-8');
+        $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+        $safePhone = htmlspecialchars($phone !== '' ? $phone : 'Không cung cấp', ENT_QUOTES, 'UTF-8');
+        $safeContent = nl2br(htmlspecialchars($content, ENT_QUOTES, 'UTF-8'));
+        $subject = "[MOFLIX Góp Ý] Từ {$fullname}";
+
+        $htmlBody = "
+        <div style='font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; background: #0f172a; color: #f8fafc; border-radius: 12px; border: 1px solid #334155;'>
+            <h2 style='margin: 0 0 12px; color: #f58220;'>Góp Ý Mới Từ Khách Hàng - MOFLIX</h2>
+            <p style='margin: 0 0 8px; color: #cbd5e1;'><strong>Họ và tên:</strong> {$safeName}</p>
+            <p style='margin: 0 0 8px; color: #cbd5e1;'><strong>Email:</strong> {$safeEmail}</p>
+            <p style='margin: 0 0 14px; color: #cbd5e1;'><strong>Số điện thoại:</strong> {$safePhone}</p>
+            <div style='padding: 14px 16px; background: #1e293b; border-left: 4px solid #f58220; border-radius: 8px; color: #f8fafc; line-height: 1.6;'>
+                {$safeContent}
+            </div>
         </div>";
 
         return $this->send($toEmail, $subject, $htmlBody);

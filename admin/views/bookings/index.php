@@ -49,6 +49,10 @@
                     <td><?= booking_badge($b['status']) ?></td>
                     <td class="actions">
                         <a class="btn btn-light btn-sm" href="<?= url('bookings', ['do' => 'detail', 'id' => $b['id']]) ?>">Chi tiết / Cập nhật</a>
+                        <form method="POST" action="<?= url('bookings', ['do' => 'delete']) ?>" data-confirm="Xóa đơn đặt vé <?= e($b['booking_code']) ?>?">
+                            <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$b['id'] ?>">
+                            <button class="btn btn-outline-danger btn-sm">Xóa</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

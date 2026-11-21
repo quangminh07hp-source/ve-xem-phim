@@ -39,5 +39,12 @@ class UserModel {
         }
         return false;
     }
+
+    // Cập nhật mật khẩu mới theo email
+    public function updatePasswordByEmail($email, $newPassword) {
+        $hashed = password_hash($newPassword, PASSWORD_DEFAULT);
+        $stmt = $this->db->prepare("UPDATE users SET password = ? WHERE email = ?");
+        return $stmt->execute([$hashed, trim($email)]);
+    }
 }
 

@@ -63,6 +63,7 @@
                     <button type="button" class="btn btn-light btn-sm active" data-brush="normal">Ghế thường</button>
                     <button type="button" class="btn btn-light btn-sm" data-brush="vip">Ghế VIP</button>
                     <button type="button" class="btn btn-light btn-sm" data-brush="couple">Ghế đôi</button>
+                    <button type="button" class="btn btn-light btn-sm" data-brush="triple">Ghế ba</button>
                     <button type="button" class="btn btn-light btn-sm" data-brush="disabled">Lối đi / Hỏng</button>
                 </div>
             </div>
@@ -73,6 +74,7 @@
                     <span><i style="background:#e2e8f0"></i> Thường</span>
                     <span><i style="background:#fde68a;border-color:#f59e0b"></i> VIP</span>
                     <span><i style="background:#fbcfe8;border-color:#ec4899"></i> Ghế đôi</span>
+                    <span><i style="background:#ede9fe;border-color:#8b5cf6"></i> Ghế ba</span>
                     <span><i style="border-style:dashed;background:transparent"></i> Lối đi / Hỏng</span>
                 </div>
             </div>
@@ -104,8 +106,11 @@
         });
     });
 
-    function defaultType(rIdx) {
-        return rIdx >= 3 ? 'vip' : 'normal';
+    function defaultType(rIdx, rows) {
+        if (rIdx === 0) return 'triple';
+        if (rows >= 4 && rIdx === 1) return 'couple';
+        if ((rows >= 5 && rIdx === 2) || (rows === 3 && rIdx === 1)) return 'vip';
+        return 'normal';
     }
 
     function render() {
@@ -119,23 +124,53 @@
             const rowLetter = String.fromCharCode(65 + r);
             const rowEl = document.createElement('div');
             rowEl.className = 'seat-row-ed';
+            rowEl.style.justifyContent = 'center';
             rowEl.innerHTML = '<span class="row-lbl">' + rowLetter + '</span>';
 
-            for (let c = 1; c <= cols; c++) {
-                const code = rowLetter + c;
-                const type = layout[code] || defaultType(r);
-                clean[code] = type;
-                if (type !== 'disabled') activeSeats++;
+            const defRowType = defaultType(r, rows);
+            if (defRowType === 'triple' && cols >= 3) {
+                for (let c = 1; c + 2 <= cols; c += 3) {
+                    const code = rowLetter + c + '-' + rowLetter + (c + 1) + '-' + rowLetter + (c + 2);
+                    const type = layout[code] || 'triple';
+                    clean[code] = type;
+                    if (type !== 'disabled') activeSeats++;
+                    const cell = document.createElement('div');
+                    cell.className = 'seat-cell ' + type;
+                    cell.textContent = code;
+                    cell.title = 'Nhấp để đổi loại ghế ' + code;
+                    cell.addEventListener('click', () => { layout[code] = brush; render(); });
+                    rowEl.appendChild(cell);
+                }
+            } else if (defRowType === 'couple' && cols >= 2) {
+                for (let c = 1; c + 1 <= cols; c += 2) {
+                    const code = rowLetter + c + '-' + rowLetter + (c + 1);
+                    const type = layout[code] || 'couple';
+                    clean[code] = type;
+                    if (type !== 'disabled') activeSeats++;
+                    const cell = document.createElement('div');
+                    cell.className = 'seat-cell ' + type;
+                    cell.textContent = code;
+                    cell.title = 'Nhấp để đổi loại ghế ' + code;
+                    cell.addEventListener('click', () => { layout[code] = brush; render(); });
+                    rowEl.appendChild(cell);
+                }
+            } else {
+                for (let c = 1; c <= cols; c++) {
+                    const code = rowLetter + c;
+                    const type = layout[code] || defRowType;
+                    clean[code] = type;
+                    if (type !== 'disabled') activeSeats++;
 
-                const cell = document.createElement('div');
-                cell.className = 'seat-cell ' + type;
-                cell.textContent = code;
-                cell.title = 'Nhấp để đổi loại ghế ' + code;
-                cell.addEventListener('click', () => {
-                    layout[code] = brush;
-                    render();
-                });
-                rowEl.appendChild(cell);
+                    const cell = document.createElement('div');
+                    cell.className = 'seat-cell ' + type;
+                    cell.textContent = code;
+                    cell.title = 'Nhấp để đổi loại ghế ' + code;
+                    cell.addEventListener('click', () => {
+                        layout[code] = brush;
+                        render();
+                    });
+                    rowEl.appendChild(cell);
+                }
             }
             const rightLbl = document.createElement('span');
             rightLbl.className = 'row-lbl';

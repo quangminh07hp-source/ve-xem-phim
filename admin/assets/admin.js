@@ -62,7 +62,6 @@
         if (value === '') return '';
 
         if (field.type === 'email' && !emailRe.test(value)) return label + ' không đúng định dạng.';
-        if (field.dataset.phone !== undefined && !phoneRe.test(value.replace(/[\s.\-]/g, ''))) return label + ' không hợp lệ (10–11 số, bắt đầu bằng 0).';
         if (field.dataset.money !== undefined) {
             const n = Number(value.replace(/[.,\s]/g, ''));
             if (!Number.isFinite(n) || n <= 0) return label + ' phải là số dương.';

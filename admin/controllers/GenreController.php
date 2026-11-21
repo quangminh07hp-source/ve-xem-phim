@@ -19,8 +19,13 @@ class GenreController extends AdminController {
         }
 
         $genres = $this->fetchAll("
-            SELECT g.*, (SELECT COUNT(*) FROM movies m WHERE m.genre_id = g.id) AS movie_count
-            FROM genres g $where ORDER BY g.id ASC
+            SELECT g.*,
+                   (SELECT COUNT(DISTINCT m.id)
+                    FROM movies m
+                    LEFT JOIN movie_genres mg ON mg.movie_id = m.id
+                    WHERE m.genre_id = g.id OR mg.genre_id = g.id) AS movie_count
+            FROM genres g $where
+            ORDER BY FIELD(g.id, 1, 6, 3, 7, 2, 5, 8, 4, 9, 10, 11, 12), g.id ASC
         ", $params);
 
         $this->render('genres/index', compact('genres', 'q', 'errors', 'old', 'editGenre'), 'Quản lý thể loại phim');
@@ -64,7 +69,12 @@ class GenreController extends AdminController {
         }
 
         // Kiểm tra thể loại đang được sử dụng bởi phim nào không
-        $usedCount = (int)$this->value("SELECT COUNT(*) FROM movies WHERE genre_id = ?", [$id]);
+        $usedCount = (int)$this->value("
+            SELECT COUNT(DISTINCT m.id)
+            FROM movies m
+            LEFT JOIN movie_genres mg ON mg.movie_id = m.id
+            WHERE m.genre_id = ? OR mg.genre_id = ?
+        ", [$id, $id]);
         if ($usedCount > 0) {
             flash('danger', "Không thể xóa thể loại \"{$genre['name']}\" vì đang có $usedCount bộ phim thuộc thể loại này.");
             redirect(url('genres'));

@@ -1,16 +1,7 @@
-# IDE & Editor
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-
-# OS files
-Thumbs.db
-Desktop.ini
-.DS_Store
-
-# Temporary & Log files
-*.log
-/scratch/
-/tmp/
-
+# Không đẩy các file chứa API Key, Token ngân hàng và Secret lên GitHub công khai
+.env
+config/gemini.php
+config/openai.php
+config/payment.php
+config/google.php
+config/mail.php

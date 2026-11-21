@@ -24,7 +24,7 @@ class Auth {
             return 'Tài khoản của bạn không có quyền truy cập trang quản trị.';
         }
         if ($u['status'] !== 'active') {
-            return 'Tài khoản đã bị khóa. Vui lòng liên hệ Super Admin.';
+            return 'Tài khoản đã bị khóa. Vui lòng liên hệ Quản trị tổng.';
         }
 
         session_regenerate_id(true);
@@ -122,14 +122,14 @@ class Auth {
     }
 
     /**
-     * Phạm vi rạp của nhân viên. null = không giới hạn (Admin/Super Admin).
-     * Nhân viên chưa được phân rạp sẽ có phạm vi 0 (không thấy dữ liệu nào).
+     * Phạm vi rạp của nhân viên. null = không giới hạn (tất cả rạp).
      */
     public static function cinemaScope() {
         if (!self::isStaff()) {
             return null;
         }
-        return (int)(self::user()['cinema_id'] ?? 0);
+        $cid = (int)(self::user()['cinema_id'] ?? 0);
+        return $cid > 0 ? $cid : null;
     }
 
     public static function canAccessCinema($cinemaId) {

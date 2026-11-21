@@ -60,12 +60,12 @@ if (is_post()) {
             <?= csrf_field() ?>
             <div class="form-group">
                 <label for="email">Email quản trị</label>
-                <input type="email" id="email" name="email" value="<?= e($email) ?>" required placeholder="admin@gmail.com" autofocus>
+                <input type="email" id="email" name="email" value="<?= e($email) ?>" required placeholder="Nhập tài khoản" autofocus>
                 <div class="field-error"></div>
             </div>
             <div class="form-group">
                 <label for="password">Mật khẩu</label>
-                <input type="password" id="password" name="password" required minlength="6" placeholder="••••••••">
+                <input type="password" id="password" name="password" required minlength="6" placeholder="Nhập mật khẩu">
                 <div class="field-error"></div>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>

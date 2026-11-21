@@ -3,13 +3,16 @@ class ShowtimeController extends AdminController {
     protected $permission = 'showtimes';
 
     public function index() {
+        require_once SITE_ROOT . '/services/ShowtimeSyncService.php';
+        $scope = Auth::cinemaScope();
+        ShowtimeSyncService::ensureRollingWindow($this->db, $scope, false);
+
         $cinemaId = (int)($_GET['cinema_id'] ?? 0);
         $movieId = (int)($_GET['movie_id'] ?? 0);
         $date = trim($_GET['date'] ?? '');
 
         $where = 'WHERE 1=1';
         $params = [];
-        $scope = Auth::cinemaScope();
         if ($scope !== null) {
             $where .= ' AND s.cinema_id = ?';
             $params[] = $scope;
@@ -34,9 +37,9 @@ class ShowtimeController extends AdminController {
             JOIN movies m ON m.id = s.movie_id
             JOIN cinemas c ON c.id = s.cinema_id
             $where
-            ORDER BY s.show_date DESC, s.show_time ASC
+            ORDER BY (s.show_date < ?) ASC, s.show_date ASC, s.show_time ASC, s.id ASC
             LIMIT 15 OFFSET $offset
-        ", $params);
+        ", array_merge($params, [date('Y-m-d')]));
 
         $cinemas = $this->allowedCinemas();
         $movies = $this->fetchAll("SELECT id, title FROM movies ORDER BY title");

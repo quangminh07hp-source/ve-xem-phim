@@ -34,7 +34,7 @@ const MOVIE_STATUSES = [
 
 const AGE_RATINGS = ['P' => 'P - Mọi lứa tuổi', 'K' => 'K - Dưới 13 tuổi có người lớn', 'T13' => 'T13 - Từ 13 tuổi', 'T16' => 'T16 - Từ 16 tuổi', 'T18' => 'T18 - Từ 18 tuổi'];
 const ROOM_TYPES = ['2D', '3D', 'IMAX', 'GoldClass', 'CineComfort', 'Onyx', '4DX'];
-const SEAT_TYPES = ['normal' => 'Thường', 'vip' => 'VIP', 'couple' => 'Đôi', 'disabled' => 'Lối đi / Hỏng'];
+const SEAT_TYPES = ['normal' => 'Thường', 'vip' => 'VIP', 'couple' => 'Đôi', 'triple' => 'Ba', 'disabled' => 'Lối đi / Hỏng'];
 
 function db() {
     return Database::getConnection();

@@ -15,8 +15,8 @@
         <h2>Ma trận phân quyền chức năng</h2>
     </div>
     <p class="muted small">
-        • <strong>Super Admin</strong>: Toàn quyền quản lý hệ thống.<br>
-        • <strong>Admin</strong>: Quản lý các chức năng được cấp quyền bên dưới.<br>
+        • <strong>Quản trị tổng</strong>: Toàn quyền quản lý hệ thống.<br>
+        • <strong>Quản lí chung</strong>: Quản lý các chức năng được cấp quyền bên dưới.<br>
         • <strong>Nhân viên rạp</strong>: Chỉ quản lý dữ liệu thuộc rạp được phân công trong phạm vi quyền được bật.<br>
         • <strong>Khách hàng (User)</strong>: Chỉ sử dụng các chức năng đặt vé phía khách hàng, bị chặn hoàn toàn khỏi trang quản trị.
     </p>
@@ -28,8 +28,8 @@
                 <thead>
                     <tr>
                         <th>Chức năng / Module</th>
-                        <th>Super Admin</th>
-                        <th>Admin</th>
+                        <th>Quản trị tổng</th>
+                        <th>Quản lí chung</th>
                         <th>Nhân viên rạp (theo rạp phân công)</th>
                         <th>Khách hàng (User)</th>
                     </tr>
@@ -51,8 +51,8 @@
                 <tr>
                     <td><strong>Quản lý phân quyền</strong> <span class="muted small">(roles)</span></td>
                     <td><?= badge('Toàn quyền', 'success') ?></td>
-                    <td><?= badge('Chỉ Super Admin', 'secondary') ?></td>
-                    <td><?= badge('Chỉ Super Admin', 'secondary') ?></td>
+                    <td><?= badge('Chỉ Quản trị tổng', 'secondary') ?></td>
+                    <td><?= badge('Chỉ Quản trị tổng', 'secondary') ?></td>
                     <td><?= badge('Không có quyền', 'secondary') ?></td>
                 </tr>
                 </tbody>

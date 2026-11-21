@@ -15,7 +15,7 @@
             </div>
             <div class="form-group">
                 <label>Số điện thoại <span class="req">*</span></label>
-                <input type="tel" name="phone" value="<?= e($old['phone'] ?? '') ?>" required data-phone placeholder="VD: 02412345678" class="<?= finv($errors, 'phone') ?>">
+                <input type="tel" name="phone" value="<?= e($old['phone'] ?? '') ?>" required placeholder="VD: 02412345678" class="<?= finv($errors, 'phone') ?>">
                 <?= ferr($errors, 'phone') ?>
             </div>
             <div class="form-group full">

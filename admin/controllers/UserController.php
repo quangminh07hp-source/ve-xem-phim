@@ -87,7 +87,7 @@ class UserController extends AdminController {
         $v = new Validator($_POST);
         $v->required('fullname', 'Họ và tên')->max('fullname', 100, 'Họ và tên')
           ->required('email', 'Email')->email('email')->max('email', 150, 'Email')->unique('email', 'users', 'email', 'Email', $id)
-          ->required('phone', 'Số điện thoại')->phone('phone')->unique('phone', 'users', 'phone', 'Số điện thoại', $id)
+          ->required('phone', 'Số điện thoại')->max('phone', 20, 'Số điện thoại')->unique('phone', 'users', 'phone', 'Số điện thoại', $id)
           ->required('role_id', 'Vai trò')->in('role_id', $allowedRoles, 'Vai trò')
           ->required('status', 'Trạng thái')->in('status', ['active', 'locked'], 'Trạng thái');
 
@@ -169,7 +169,7 @@ class UserController extends AdminController {
 
     private function guardTarget(array $target) {
         if (!Auth::isSuperAdmin() && in_array((int)$target['role_id'], [Auth::SUPER_ADMIN, Auth::ADMIN], true) && (int)$target['id'] !== (int)Auth::user()['id']) {
-            Auth::forbidden('Chỉ Super Admin mới được chỉnh sửa tài khoản Quản trị viên.');
+            Auth::forbidden('Chỉ Quản trị tổng mới được chỉnh sửa tài khoản Quản trị viên.');
         }
     }
 

@@ -14,7 +14,7 @@
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="form-group"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Tên phòng, loại phòng..."></div>
+        <div class="form-group"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Tên phòng, loại phòng, tên rạp..."></div>
         <div class="form-group">
             <select name="status">
                 <option value="">-- Trạng thái --</option>

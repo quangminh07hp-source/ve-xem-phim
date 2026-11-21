@@ -97,6 +97,28 @@ class BookingController extends AdminController {
         redirect(url('bookings', ['do' => 'detail', 'id' => $booking['id']]));
     }
 
+    public function delete() {
+        $this->requirePost();
+        $booking = $this->find((int)($_POST['id'] ?? 0));
+
+        $this->db->beginTransaction();
+        try {
+            $this->exec("DELETE FROM booking_status_logs WHERE booking_id = ?", [$booking['id']]);
+            $this->exec("DELETE FROM bookings WHERE id = ?", [$booking['id']]);
+            $this->db->commit();
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            flash('danger', 'Không thể xóa đơn đặt vé: ' . $e->getMessage());
+            redirect(url('bookings'));
+        }
+
+        log_activity('booking_delete', "Xóa đơn đặt vé {$booking['booking_code']} (#{$booking['id']})");
+        flash('success', "Đã xóa đơn đặt vé {$booking['booking_code']}.");
+        redirect(url('bookings'));
+    }
+
     private function find($id) {
         $b = $this->fetch("
             SELECT b.*, u.fullname, u.email, u.phone,

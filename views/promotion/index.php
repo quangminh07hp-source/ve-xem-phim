@@ -1,6 +1,6 @@
 <section class="promo-page-section">
     <div class="section-header" style="margin-bottom: 24px;">
-        <h2 style="font-size: 1.3rem; color: #ffffff; border-left: 4px solid #f58220; padding-left: 12px; text-transform: uppercase; font-weight: 700;">
+        <h2 style="font-size: 1.3rem; color: #0f172a; border-left: 4px solid #f58220; padding-left: 12px; text-transform: uppercase; font-weight: 700;">
             CHƯƠNG TRÌNH KHUYẾN MÃI
         </h2>
     </div>

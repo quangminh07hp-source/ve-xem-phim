@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('otpForm');
     const countdown = document.getElementById('countdown');
     const resendBtn = document.getElementById('resendBtn');
-    let remaining = <?= (int)($remainingTime ?? 60) ?>;
+    let remaining = <?= (int)($remainingTime ?? 300) ?>;
 
     function sync() {
         hidden.value = Array.from(inputs).map(i => i.value).join('');

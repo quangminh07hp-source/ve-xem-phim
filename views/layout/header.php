@@ -10,6 +10,34 @@ if (!isset($allSearchMovies)) {
     $allSearchMovies = $headerMovieModel->getMovies();
     $allSearchCinemas = $headerMovieModel->getCinemas();
 }
+
+$cinemasByRegion = [];
+foreach ($allSearchCinemas as $c) {
+    if (isset($c['status']) && $c['status'] !== 'active') {
+        continue;
+    }
+    $addr = $c['address'] ?? '';
+    if (stripos($addr, 'Hồ Chí Minh') !== false || stripos($addr, 'TP.HCM') !== false || stripos($addr, 'TP. HCM') !== false) {
+        $region = 'TP. Hồ Chí Minh';
+    } elseif (stripos($addr, 'Hà Nội') !== false) {
+        $region = 'Hà Nội';
+    } elseif (stripos($addr, 'Hải Phòng') !== false) {
+        $region = 'Hải Phòng';
+    } elseif (stripos($addr, 'Quảng Ninh') !== false) {
+        $region = 'Quảng Ninh';
+    } elseif (stripos($addr, 'Đà Nẵng') !== false) {
+        $region = 'Đà Nẵng';
+    } elseif (stripos($addr, 'Cần Thơ') !== false) {
+        $region = 'Cần Thơ';
+    } else {
+        $parts = array_filter(array_map('trim', explode(',', $addr)));
+        $region = $parts ? end($parts) : 'Khu vực khác';
+    }
+    $cinemasByRegion[$region][] = $c;
+}
+uasort($cinemasByRegion, function($a, $b) {
+    return count($b) <=> count($a);
+});
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -17,7 +45,7 @@ if (!isset($allSearchMovies)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MOFLIX - Hệ Thống Đặt Vé Xem Phim Trực Tuyến</title>
-    <link rel="stylesheet" href="assets/style.css?v=45">
+    <link rel="stylesheet" href="assets/style.css?v=123">
 </head>
 <body>
     <header class="navbar">
@@ -25,11 +53,11 @@ if (!isset($allSearchMovies)) {
             <!-- Bên trái trong cùng: Logo MOFLIX + Nút Mua Vé + Dropdown Phim + Dropdown Thể loại -->
             <div class="header-left">
                 <a href="index.php" class="brand-logo" title="Trang chủ MOFLIX">
-                    <img src="assets/logo.jpg" alt="MOFLIX Logo">
+                    <img src="assets/logo-white.png" alt="MOFLIX Logo">
                 </a>
 
                 <nav class="nav-links">
-                    <a href="index.php" class="buy-ticket-img-link" title="Mua Vé">
+                    <a href="index.php?action=quick_booking" class="buy-ticket-img-link" title="Mua Vé">
                         <img src="assets/btn-muave.png" alt="Mua Vé">
                     </a>
 
@@ -64,8 +92,12 @@ if (!isset($allSearchMovies)) {
                                                     <div class="mega-rating">
                                                         <span class="star">★</span> <?= $item['rating'] ?>
                                                     </div>
-                                                    <span class="mega-age-badge <?= $item['age_badge'] === 'T13' ? 'age-t13' : ($item['age_badge'] === 'T16' ? 'age-t16' : 'age-t18') ?>">
-                                                        <?= $item['age_badge'] ?>
+                                                    <?php
+                                                    $ageClassMap = ['P' => 'age-p', 'K' => 'age-k', 'T13' => 'age-t13', 'T16' => 'age-t16', 'T18' => 'age-t18'];
+                                                    $ageClass = $ageClassMap[$item['age_badge'] ?? ''] ?? 'age-t18';
+                                                    ?>
+                                                    <span class="mega-age-badge <?= $ageClass ?>">
+                                                        <?= htmlspecialchars($item['age_badge']) ?>
                                                     </span>
 
                                                     <!-- Lớp phủ hiện nút "Mua vé" màu cam khi di chuột vào phim -->
@@ -108,7 +140,41 @@ if (!isset($allSearchMovies)) {
                     <!-- Các mục tiếp theo trên thanh điều hướng -->
                     <a href="index.php?action=promotions" class="nav-dropdown-toggle">Chương trình khuyến mãi</a>
                     <a href="index.php?action=reviews" class="nav-dropdown-toggle">Bình luận phim</a>
-                    <a href="index.php?action=history" class="nav-dropdown-toggle">Lịch sử vé đã đặt</a>
+
+                    <div class="nav-dropdown cinema-nav-dropdown">
+                        <a href="index.php" class="nav-dropdown-toggle">
+                            Rạp / Giá vé <span class="arrow-down">▾</span>
+                        </a>
+
+                        <div class="cinema-mega-menu" id="cinemaMegaMenu">
+                            <div class="cinema-region-col">
+                                <?php $rIdx = 0; foreach ($cinemasByRegion as $regionName => $regionCinemas): ?>
+                                    <div class="cinema-region-item <?= $rIdx === 0 ? 'active' : '' ?>"
+                                         data-region-target="cinema-region-<?= $rIdx ?>">
+                                        <span class="region-name"><?= htmlspecialchars($regionName) ?></span>
+                                        <span class="region-count"><?= count($regionCinemas) ?> rạp</span>
+                                    </div>
+                                <?php $rIdx++; endforeach; ?>
+                            </div>
+                            <div class="cinema-list-col">
+                                <?php $rIdx = 0; foreach ($cinemasByRegion as $regionName => $regionCinemas): ?>
+                                    <div class="cinema-region-panel <?= $rIdx === 0 ? 'active' : '' ?>"
+                                         id="cinema-region-<?= $rIdx ?>">
+                                        <div class="cinema-panel-title">
+                                            <?= mb_strtoupper(htmlspecialchars($regionName), 'UTF-8') ?> - <?= count($regionCinemas) ?> RẠP
+                                        </div>
+                                        <div class="cinema-panel-links">
+                                            <?php foreach ($regionCinemas as $c): ?>
+                                                <a href="index.php?cinema_id=<?= (int)$c['id'] ?>" class="cinema-list-item">
+                                                    <?= htmlspecialchars($c['name']) ?>
+                                                </a>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                <?php $rIdx++; endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
                 </nav>
             </div>
 
@@ -144,9 +210,31 @@ if (!isset($allSearchMovies)) {
                     </div>
                 </div>
 
-                <?php if (isset($_SESSION['user'])): ?>
+                <?php if (isset($_SESSION['user'])):
+                    $rawFullname = trim((string)($_SESSION['user']['fullname'] ?? ''));
+                    $nameWords = preg_split('/\s+/u', $rawFullname, -1, PREG_SPLIT_NO_EMPTY);
+                    $displayFullname = (count($nameWords) > 5)
+                        ? implode(' ', array_slice($nameWords, -3))
+                        : $rawFullname;
+                ?>
                     <div class="user-profile-box">
-                        <span class="user-greeting">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['fullname']) ?></strong></span>
+                        <span class="user-greeting" title="<?= htmlspecialchars($rawFullname) ?>">
+                            <span class="user-avatar-icon" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                                </svg>
+                            </span>
+                            <strong><?= htmlspecialchars($displayFullname) ?></strong>
+                        </span>
+                        <div class="user-dropdown-menu">
+                            <a href="index.php?action=profile" class="user-dropdown-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2a2 2 0 0 0-2 2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4a2 2 0 0 0-2-2zm0 1.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 8.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm0 6.5c2.67 0 5 1.26 5 3v1H7v-1c0-1.74 2.33-3 5-3z"/>
+                                </svg>
+                                <span>Tài Khoản</span>
+                            </a>
+                        </div>
                         <a href="index.php?action=logout" class="logout-btn">Đăng xuất</a>
                     </div>
                 <?php else: ?>
@@ -158,6 +246,18 @@ if (!isset($allSearchMovies)) {
     </header>
 
     <!-- Dữ liệu tìm kiếm realtime cho toàn bộ phim và rạp -->
+    <script>
+    document.querySelectorAll('.cinema-region-item').forEach(function(item) {
+        item.addEventListener('mouseenter', function() {
+            var targetId = this.getAttribute('data-region-target');
+            document.querySelectorAll('.cinema-region-item').forEach(function(el) { el.classList.remove('active'); });
+            document.querySelectorAll('.cinema-region-panel').forEach(function(el) { el.classList.remove('active'); });
+            this.classList.add('active');
+            var panel = document.getElementById(targetId);
+            if (panel) panel.classList.add('active');
+        });
+    });
+    </script>
     <script id="searchAllData" type="application/json">
     <?= json_encode([
         'movies' => array_map(function($m) {
@@ -461,8 +561,16 @@ if (!isset($allSearchMovies)) {
         }
     })();
     </script>
-    <?php $currentAction = $_GET['action'] ?? 'home'; ?>
-    <?php if ($currentAction === 'home'): ?>
+    <?php
+    $currentAction = $_GET['action'] ?? 'home';
+    $isGenreFilterPage = ($currentAction === 'home' && empty($_GET['cinema_id']) && (
+        (isset($_GET['view']) && $_GET['view'] === 'genres') ||
+        (isset($_GET['genre_id']) && $_GET['genre_id'] !== '') ||
+        (isset($_GET['country']) && $_GET['country'] !== '') ||
+        (isset($_GET['show_status']) && $_GET['show_status'] !== '')
+    ));
+    ?>
+    <?php if ($currentAction === 'home' && !$isGenreFilterPage): ?>
         <div class="sub-header-banner">
             <span>PHIM HOT TẠI RẠP</span>
         </div>
@@ -472,13 +580,19 @@ if (!isset($allSearchMovies)) {
             <div class="carousel-Viewport">
                 <div class="carousel-track" id="carouselTrack">
                     <div class="carousel-slide" data-index="0">
-                        <img src="assets/banner1.jpg" alt="Chị Chị Em Em 3">
+                        <a href="index.php?action=detail&id=1" title="Chị Chị Em Em 3" style="display:block;width:100%;height:100%;">
+                            <img src="assets/banner1.jpg" alt="Chị Chị Em Em 3">
+                        </a>
                     </div>
                     <div class="carousel-slide" data-index="1">
-                        <img src="assets/banner2.jpg" alt="Trại Buôn Người">
+                        <a href="index.php?action=detail&id=2" title="Trại Buôn Người" style="display:block;width:100%;height:100%;">
+                            <img src="assets/banner2.jpg" alt="Trại Buôn Người">
+                        </a>
                     </div>
                     <div class="carousel-slide" data-index="2">
-                        <img src="assets/banner3.png" alt="Án Mạng Karaoke">
+                        <a href="index.php?action=detail&id=3" title="Án Mạng Karaoke" style="display:block;width:100%;height:100%;">
+                            <img src="assets/banner3.png" alt="Án Mạng Karaoke">
+                        </a>
                     </div>
                 </div>
             </div>

@@ -18,15 +18,15 @@ class RoomController extends AdminController {
             $params[] = $cinemaId;
         }
         if ($q !== '') {
-            $where .= ' AND (r.name LIKE ? OR r.room_type LIKE ?)';
-            array_push($params, "%$q%", "%$q%");
+            $where .= ' AND (r.name LIKE ? OR r.room_type LIKE ? OR c.name LIKE ?)';
+            array_push($params, "%$q%", "%$q%", "%$q%");
         }
         if (in_array($status, ['active', 'maintenance', 'inactive'], true)) {
             $where .= ' AND r.status = ?';
             $params[] = $status;
         }
 
-        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM rooms r $where", $params);
+        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM rooms r JOIN cinemas c ON c.id = r.cinema_id $where", $params, 20);
         $rooms = $this->fetchAll("
             SELECT r.*, c.name AS cinema_name,
                    (SELECT COUNT(*) FROM showtimes s WHERE s.room_id = r.id) AS showtime_count
@@ -34,7 +34,7 @@ class RoomController extends AdminController {
             JOIN cinemas c ON c.id = r.cinema_id
             $where
             ORDER BY c.id ASC, r.id ASC
-            LIMIT 15 OFFSET $offset
+            LIMIT 20 OFFSET $offset
         ", $params);
 
         $cinemas = $this->allowedCinemas();

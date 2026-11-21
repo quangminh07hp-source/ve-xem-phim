@@ -22,11 +22,11 @@ class CinemaController extends AdminController {
             $params[] = $status;
         }
 
-        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM cinemas c $where", $params);
+        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM cinemas c $where", $params, 20);
         $cinemas = $this->fetchAll("SELECT c.*,
                 (SELECT COUNT(*) FROM rooms r WHERE r.cinema_id = c.id) AS room_count,
                 (SELECT COUNT(*) FROM showtimes s WHERE s.cinema_id = c.id AND s.show_date >= CURDATE()) AS upcoming_showtimes
-            FROM cinemas c $where ORDER BY c.id DESC LIMIT 15 OFFSET $offset", $params);
+            FROM cinemas c $where ORDER BY c.id ASC LIMIT 20 OFFSET $offset", $params);
 
         $this->render('cinemas/index', compact('cinemas', 'q', 'status', 'page', 'pages', 'total'), 'Quản lý rạp');
     }
@@ -54,7 +54,7 @@ class CinemaController extends AdminController {
         $v = new Validator($_POST);
         $v->required('name', 'Tên rạp')->max('name', 150, 'Tên rạp')->unique('name', 'cinemas', 'name', 'Tên rạp', $id)
           ->required('address', 'Địa chỉ')->max('address', 255, 'Địa chỉ')
-          ->required('phone', 'Số điện thoại')->phone('phone')
+          ->required('phone', 'Số điện thoại')->max('phone', 20, 'Số điện thoại')
           ->required('status', 'Trạng thái')->in('status', ['active', 'inactive'], 'Trạng thái');
 
         [$image, $imgError] = Uploader::image('image', 'cinemas');

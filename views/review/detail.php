@@ -2,8 +2,18 @@
     <div class="review-main">
         <a href="index.php?action=reviews" class="review-back">‹ Quay lại Bình luận phim</a>
         <h1 class="review-detail-title"><?= htmlspecialchars($review['title']) ?></h1>
+        <?php
+        $rid = (int)$review['id'];
+        $likeCount = (int)($likeStats['counts'][$rid] ?? 0);
+        $isLiked = !empty($likeStats['liked_ids'][$rid]);
+        ?>
         <div class="review-meta">
-            <button type="button" class="review-like-btn">👍 Thích <span><?= $review['likes'] ?></span></button>
+            <button type="button"
+                    class="review-like-btn <?= $isLiked ? 'is-liked' : '' ?>"
+                    data-review-id="<?= $rid ?>"
+                    <?= !empty($isAdminViewer) ? 'disabled data-readonly="1" title="Chỉ xem (tài khoản quản trị không được ấn thích)"' : '' ?>>
+                👍 Thích <span class="like-count" <?= $likeCount > 0 ? '' : 'style="display:none;"' ?>><?= $likeCount > 0 ? $likeCount : '' ?></span>
+            </button>
             <span class="review-views">👁 <?= number_format($review['views'], 0, ',', '.') ?></span>
             <span class="review-genre-tag"><?= htmlspecialchars($review['genre']) ?></span>
         </div>

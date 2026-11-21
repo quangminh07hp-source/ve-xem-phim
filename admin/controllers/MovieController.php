@@ -14,17 +14,24 @@ class MovieController extends AdminController {
             array_push($params, "%$q%", "%$q%", "%$q%");
         }
         if ($genreId > 0) {
-            $where .= ' AND m.genre_id = ?';
-            $params[] = $genreId;
+            $where .= ' AND (m.genre_id = ? OR EXISTS (SELECT 1 FROM movie_genres mg WHERE mg.movie_id = m.id AND mg.genre_id = ?))';
+            array_push($params, $genreId, $genreId);
         }
         if (isset(MOVIE_STATUSES[$status])) {
             $where .= ' AND m.status = ?';
             $params[] = $status;
         }
 
-        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM movies m $where", $params);
+        [$page, $pages, $offset, $total] = paginate("SELECT COUNT(*) FROM movies m $where", $params, 12);
         $movies = $this->fetchAll("
-            SELECT m.*, g.name AS genre_name,
+            SELECT m.*,
+                   COALESCE(
+                       (SELECT GROUP_CONCAT(g2.name ORDER BY (g2.id = m.genre_id) DESC, g2.id ASC SEPARATOR ', ')
+                        FROM movie_genres mg
+                        JOIN genres g2 ON g2.id = mg.genre_id
+                        WHERE mg.movie_id = m.id),
+                       g.name
+                   ) AS genre_name,
                    (SELECT COUNT(*) FROM showtimes s WHERE s.movie_id = m.id) AS showtime_count
             FROM movies m
             JOIN genres g ON g.id = m.genre_id
@@ -120,6 +127,7 @@ class MovieController extends AdminController {
                 "UPDATE movies SET genre_id=?, title=?, director=?, actors=?, country=?, duration=?, release_date=?, age_rating=?, poster=?, trailer=?, description=?, status=? WHERE id=?",
                 array_merge($params, [$id])
             );
+            $this->exec("INSERT IGNORE INTO movie_genres (movie_id, genre_id) VALUES (?, ?)", [$id, (int)$_POST['genre_id']]);
             if ($posterPath) Uploader::delete($movie['poster']);
             if ($trailerPath) Uploader::delete($movie['trailer']);
             log_activity('movie_update', "Cập nhật phim #$id: {$params[1]}");
@@ -130,6 +138,10 @@ class MovieController extends AdminController {
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 $params
             );
+            $newMovieId = (int)$this->db->lastInsertId();
+            if ($newMovieId > 0) {
+                $this->exec("INSERT IGNORE INTO movie_genres (movie_id, genre_id) VALUES (?, ?)", [$newMovieId, (int)$_POST['genre_id']]);
+            }
             log_activity('movie_create', "Thêm phim mới: {$params[1]}");
             flash('success', 'Đã thêm phim mới.');
         }

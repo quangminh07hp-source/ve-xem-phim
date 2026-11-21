@@ -2,7 +2,13 @@
     <div class="card">
         <div class="card-head">
             <h2>Thông tin đơn hàng <?= e($booking['booking_code']) ?></h2>
-            <a href="<?= url('bookings') ?>" class="btn btn-light btn-sm">← Danh sách</a>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <a href="<?= url('bookings') ?>" class="btn btn-light btn-sm">← Danh sách</a>
+                <form method="POST" action="<?= url('bookings', ['do' => 'delete']) ?>" data-confirm="Xóa đơn đặt vé <?= e($booking['booking_code']) ?>?">
+                    <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$booking['id'] ?>">
+                    <button class="btn btn-outline-danger btn-sm">Xóa đơn</button>
+                </form>
+            </div>
         </div>
         <dl class="detail-list">
             <dt>Mã đơn hàng</dt><dd><strong><?= e($booking['booking_code']) ?></strong></dd>

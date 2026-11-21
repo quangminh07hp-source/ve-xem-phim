@@ -1386,17 +1386,402 @@ class ReviewModel {
                 ]
             ]
         ],
+        [
+            'title' => 'Huyết Thống: Bí Mật Gia Tộc Đầy Ám Ảnh Mùa Lễ Hội',
+            'type' => 'preview',
+            'genre' => 'Kinh Dị',
+            'thumb' => 'assets/movie_huyetthong.jpg',
+            'excerpt' => 'Có những lời nguyền không tự nhiên sinh ra, mà được truyền lại qua từng giọt máu chảy trong huyết quản. Ngay từ những khung hình đầu tiên, Huyết Thống đã kéo người xem vào một không gian tâm linh đặc quánh sự u ám và rùng rợn.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_huyetthong_1.jpg',
+                    'caption' => 'Nghi lễ tà thuật cổ xưa giữa khu rừng đêm mịt mùng khói sương trong Huyết Thống'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Có những lời nguyền không tự nhiên sinh ra, mà được truyền lại qua từng giọt máu chảy trong huyết quản. Ngay từ những khung hình đầu tiên, Huyết Thống đã kéo người xem vào một không gian tâm linh đặc quánh sự u ám và rùng rợn. Giữa khu rừng đêm mịt mùng khói sương, ánh lửa bập bùng từ những ngọn đuốc và vòng tròn nến soi rọi một nghi lễ tà thuật cổ xưa. Thầy pháp giang rộng hai tay hướng về phía bầu trời đêm như đang triệu hồi một thế lực hắc ám nào đó từ cõi âm, xung quanh là những người thân trong gia tộc đứng lặng lẽ chứng kiến trong sự căng thẳng tột độ. Không cần những màn hù dọa rẻ tiền, chính bầu không khí ngột ngạt, bí bách của những hủ tục và tà thuật truyền đời đã tạo nên một nỗi ám ảnh lạnh sống lưng: khi đức tin mù quáng và sự ích kỷ của thế hệ trước vô tình đặt lên vai con cháu một bản án định mệnh không lối thoát.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_huyetthong_2.jpg',
+                    'caption' => 'Sự bất lực và giằng xé nội tâm của gia đình khi lời nguyền bắt đầu trỗi dậy'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Nhưng thứ đáng sợ nhất trong Huyết Thống không chỉ nằm ở những nghi lễ trong rừng sâu, mà là sự bất lực của con người khi bi kịch ập đến ngay trong chính gia đình mình. Khi lời nguyền bắt đầu trỗi dậy và đòi hỏi cái giá phải trả, nạn nhân đầu tiên lại chính là người vô tội nằm bất động trên giường bệnh với sợi chỉ đỏ buộc chặt nơi cổ tay như một sự trói buộc của số phận. Ánh sáng nhợt nhạt hắt qua khung cửa sổ bệnh viện càng làm nổi bật lên sự đối lập tàn nhẫn giữa y học hiện đại và những thế lực tâm linh vô hình. Nhìn ánh mắt u uất, dằn vặt của người đàn ông đứng lặng bên giường cùng sự lo âu, bất lực của người bà đứng phía cuối chân giường, người xem cảm nhận rõ rệt sự giằng xé nội tâm đến tột cùng. Họ vừa muốn cứu lấy người thân yêu nhất, vừa phải đối mặt với sự thật nghiệt ngã rằng: gốc rễ của căn bệnh quái ác này lại bắt nguồn từ chính tội lỗi và bí mật đen tối của dòng họ mình.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_huyetthong_3.jpg',
+                    'caption' => 'Hình nhân thế mạng bốc cháy trong ngọn lửa xanh tím ma quái giữa vòng vây bùa chú'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Để phá giải lời nguyền hoặc che đậy một sự thật kinh hoàng, con người buộc phải dấn thân sâu hơn vào vòng xoáy của tà thuật. Hình ảnh chiếc hình nhân thế mạng bị đóng chiếc đinh sắt xuyên qua đỉnh đầu, bốc cháy trong ngọn lửa xanh tím ma quái giữa vòng vây của bùa chú và nến đỏ chính là đỉnh điểm của sự rùng rợn và tuyệt vọng. Ngọn lửa ấy không chỉ thiêu rụi một vật thế thân, mà còn như đang thiêu đốt linh hồn, lương tâm và cả sự bình yên cuối cùng của những kẻ đang cố gắng chống lại định mệnh. Huyết Thống khép lại bằng một dư vị lạnh lẽo và đầy ám ảnh: khi con người dùng tà thuật để giải quyết bi kịch của tà thuật, thì dù ngọn lửa có tắt, cái giá phải trả cho món nợ máu vẫn sẽ mãi đeo bám lấy từng thế hệ về sau.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Người Mẹ Xấu: Góc Khuất Tâm Lý Và Tình Mẫu Tử Đầy Day Dứt',
+            'type' => 'preview',
+            'genre' => 'Tình Cảm',
+            'thumb' => 'assets/movie_nguoimexau.jpg',
+            'excerpt' => 'Ngay từ khi những hình ảnh đầu tiên trong buổi lễ khai máy được hé lộ, dự án điện ảnh Việt Nam mang tên Người Mẹ Xấu đã lập tức thu hút sự chú ý đặc biệt của khán giả yêu phim.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nguoimexau_1.jpg',
+                    'caption' => 'Nghệ sĩ Hồng Đào và Steven Nguyễn rạng rỡ trong buổi lễ khai máy Người Mẹ Xấu'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Ngay từ khi những hình ảnh đầu tiên trong buổi lễ khai máy được hé lộ, dự án điện ảnh Việt Nam mang tên Người Mẹ Xấu đã lập tức thu hút sự chú ý đặc biệt của khán giả yêu phim. Không khí buổi khởi quay diễn ra vô cùng ấm áp và tràn đầy năng lượng tích cực với sự xuất hiện của nữ nghệ sĩ thực lực Hồng Đào sánh vai cùng nam diễn viên điển trai Steven Nguyễn. Khoảnh khắc cả hai cùng nhau nở nụ cười rạng rỡ, giơ tay tạo dáng trái tim đầy thân thiết bên cạnh máy quay trùm vải đỏ truyền thống và bàn cúng khai máy không chỉ cho thấy sự ăn ý tuyệt vời giữa hai thế hệ diễn viên, mà còn mở ra nhiều kỳ vọng về một câu chuyện tình mẫu tử đầy chiều sâu, gần gũi và giàu cảm xúc trên màn ảnh rộng.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nguoimexau_2.jpg',
+                    'caption' => 'Ánh mắt đầy trăn trở và tổn thương của nghệ sĩ Hồng Đào trong Người Mẹ Xấu'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sức nặng tâm lý của Người Mẹ Xấu được lột tả trọn vẹn qua từng ánh mắt và khoảng lặng đắt giá của nghệ sĩ Hồng Đào. Trong khung hình cận cảnh qua vai đầy ngột ngạt giữa màn đêm tĩnh mịch, người mẹ hiện lên với trang phục đen giản dị, khẽ nghiêng đầu nhìn thẳng về phía người đối diện bằng ánh mắt vừa nghiêm nghị, vừa chất chứa bao nỗi niềm trăn trở và tổn thương khó gọi thành tên. Không cần một lời thoại lớn tiếng hay giọt nước mắt phô trương, chỉ riêng cái nhìn trĩu nặng ấy cũng đủ khiến người xem cảm nhận rõ rệt bức tường ngăn cách vô hình giữa hai thế hệ – nơi người mẹ mang tiếng "xấu" đang phải gồng mình gánh chịu những hiểu lầm của con cái để che giấu một sự thật còn tàn nhẫn hơn phía sau.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nguoimexau_3.jpg',
+                    'caption' => 'Steven Nguyễn rũ bỏ hình ảnh thư sinh với tạo hình gai góc, bụi bặm'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Không dừng lại ở một tác phẩm tâm lý gia đình thông thường, Người Mẹ Xấu còn gây bất ngờ lớn khi hé lộ màu sắc hành động – giang hồ đầy bụi bặm và gai góc. Rũ bỏ hình ảnh thư sinh quen thuộc, Steven Nguyễn xuất hiện với tạo hình phong trần trong chiếc áo ba lỗ đen, gương mặt lấm lem vết trầy xước và ánh mắt sắc lạnh khi cầm lái lao đi giữa con hẻm tối tăm ngập ánh đèn xanh ma mị. Kết hợp cùng hình tượng "bà mẹ hư hỏng" đầy nổi loạn của nghệ sĩ Hồng Đào và câu thoại như nhát dao cứa vào lòng tự tôn: "Không có ai nghĩ mày lương thiện đâu", bộ phim hứa hẹn mang đến những màn đánh võ đường phố chân thực, nghẹt thở cùng câu chuyện giằng xé số phận của những con người bị đẩy vào đường cùng.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Phim Angry Birds 3: Biệt Đội Chim Điên Tái Xuất Rạp Chiếu',
+            'type' => 'preview',
+            'genre' => 'Hoạt Hình',
+            'thumb' => 'assets/movie_angrybirds3.jpg',
+            'excerpt' => 'Sau nhiều năm vắng bóng trên màn ảnh rộng, hội chim "cọc tính" lừng danh của Đảo Chim chính thức trở lại trong phần phim thứ ba mang tên The Angry Birds Movie 3.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_angrybirds3_1.jpg',
+                    'caption' => 'Hội chim cọc tính trở lại với đồ họa 3D rực rỡ sắc màu nhiệt đới'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sau nhiều năm vắng bóng trên màn ảnh rộng, hội chim "cọc tính" lừng danh của Đảo Chim chính thức trở lại trong phần phim thứ ba mang tên The Angry Birds Movie 3 (dự kiến khởi chiếu dịp cuối năm 2026). Ngay từ những khung hình đầu tiên, bộ phim đã chiêu đãi khán giả một bữa tiệc thị giác tràn ngập sắc màu nhiệt đới rực rỡ: từ những bãi biển cát trắng nắng vàng, những khu rừng dừa xanh mướt cho đến cuộc sống nhộn nhịp, đầy ắp tiếng cười của cư dân trên đảo. Với công nghệ hoạt hình 3D ngày càng sắc nét, từng sợi lông vũ xù lên mỗi khi Red nổi nóng hay từng biểu cảm "tấu hài" khó đỡ của Chuck và Bomb đều hiện lên sống động đến mức chỉ cần nhìn thôi cũng đủ bật cười. Không khí vui tươi, phóng khoáng đậm chất lễ hội đã biến tác phẩm trở thành lựa chọn giải trí hoàn hảo cho mọi lứa tuổi.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_angrybirds3_2.jpg',
+                    'caption' => 'Pha "đứng tim" hài hước của Red khi làm bảo mẫu che chở chú chim non'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sức hút khó cưỡng của The Angry Birds Movie 3 đến từ những tình huống "dở khóc dở cười" được dàn dựng duyên dáng đến từng chi tiết nhỏ. Ngay trong không gian căn bếp gỗ tưởng chừng bình yên và ấm cúng, Red lại rơi vào một pha "đứng tim" đúng nghĩa khi phải ôm chặt chú chim non lông xù đeo cặp kính vàng to tròn né tránh hàng loạt con dao làm bếp và dụng cụ mở nút chai bất ngờ cắm phập xuống sàn nhà ngay trước mũi. Góc máy đặt sát mặt sàn kết hợp cùng biểu cảm vừa hốt hoảng, vừa ra dáng "bảo mẫu" che chở của chú chim đỏ nóng tính tạo nên một sự tương phản vô cùng đáng yêu và hài hước. Từng sợi lông vũ tơi xốp của chú chim non hay nét mặt trợn tròn mắt của Red đều được trau chuốt sống động, hứa hẹn mang đến những tràng cười sảng khoái không dứt cho khán giả ở mọi lứa tuổi.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_angrybirds3_3.jpg',
+                    'caption' => 'Bộ đôi "cây hài" quốc dân Bomb và Chuck tung hứng ăn ý'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Nhắc đến The Angry Birds Movie 3, sẽ là một thiếu sót lớn nếu bỏ qua bộ đôi "cây hài" quốc dân Bomb và Chuck – hai nhân tố luôn biết cách biến mọi tình huống bình thường nhất trở thành một sân khấu tấu hài khó đỡ. Ngay trong không gian căn nhà gỗ ngập nắng ấm áp, hình ảnh chàng chim đen to xác Bomb đứng giang rộng hai cánh đầy kịch tính trong khi ngòi nổ trên đỉnh đầu đã bắt đầu tóe lửa xì khói, còn phía dưới chân lại là gương mặt ngây ngô, hớn hở của Chuck ló lên đã tạo nên một khung hình vừa đáng yêu, vừa buồn cười đến chảy nước mắt. Sự tung hứng ăn ý giữa một kẻ lúc nào cũng "sẵn sàng phát nổ" và một kẻ chuyên gia "châm ngòi" rắc rối chính là gia vị hoàn hảo giúp bộ phim giữ trọn nguồn năng lượng tích cực, rộn rã tiếng cười từ đầu đến cuối.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Thám Tử Kiên: Lời Nguyền Hoàng Kim – Vụ Án Bí Ẩn Giữa Trùng Khơi',
+            'type' => 'preview',
+            'genre' => 'Tâm Lý',
+            'thumb' => 'assets/movie_thamtukien2.jpg',
+            'excerpt' => 'Chỉ qua vài khung hình ngắn ngủi trong Thám tử Kiên: Lời nguyền hoàng kim, đạo diễn Victor Vũ đã lập tức kéo người xem vào một bầu không khí trinh thám – kỳ bí nặng trĩu sát khí, u tối và gai góc hơn hẳn phần trước.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_thamtukien2_1.jpg',
+                    'caption' => 'Con thuyền buồm mắc cạn bên ghềnh đá và bóng dáng đơn độc của Thám tử Kiên'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => "Chỉ qua vài khung hình ngắn ngủi trong Thám tử Kiên: Lời nguyền hoàng kim, đạo diễn Victor Vũ đã lập tức kéo người xem vào một bầu không khí trinh thám – kỳ bí nặng trĩu sát khí, u tối và gai góc hơn hẳn phần trước.\n\nMở đầu là một đại cảnh choáng ngợp nhưng rợn người: con thuyền buồm mắc cạn trơ trọi bên ghềnh đá hiểm trở của Bãi Đá Nhảy. Trên boong tàu không một bóng người sống sót, chỉ còn lại la liệt thi thể thủy thủ nằm bất động giữa đống dây thừng và những thùng hàng. Dáng đứng đơn độc của Thám tử Kiên từ phía sau không chỉ gợi cảm giác cô độc trước một vụ thảm sát vượt ngoài sức tưởng tượng, mà còn báo hiệu hành trình phá án lần này đã vươn ra khỏi phạm vi làng quê yên ả, chạm tới những bí mật đẫm máu từ khơi xa."
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_thamtukien2_2.jpg',
+                    'caption' => 'Hiện trường án mạng tàn khốc đầy ám ảnh trong không gian kín'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Chưa dừng lại ở đó, ống kính lập tức đẩy sự căng thẳng lên cực điểm với một hiện trường án mạng tàn khốc trong không gian kín. Thi thể nạn nhân được đắp chiếu vội vàng trên nền sàn gỗ tối màu, để lộ đôi bàn chân bê bết máu cùng những vệt máu bắn dài trên vách tường trắng — dấu tích của một cuộc giằng co hoặc một màn hạ sát lạnh lùng không chút nương tay. Con dao nằm trơ trọi bên cạnh như một lời thách thức ngạo mạn của hung thủ gửi thẳng tới người điều tra.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_thamtukien2_3.jpg',
+                    'caption' => 'Ngôi nhà tranh bốc cháy ngùn ngụt giữa màn đêm đặc quánh'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Và rồi, tất cả dường như bị nhấn chìm trong biển lửa ở phân cảnh cuối. Giữa màn đêm đặc quánh, ngôi nhà tranh vách đất bốc cháy ngùn ngụt, ánh lửa đỏ rực xé toạc bóng tối. Hình bóng người lữ khách khoác tay nải, tay chống gậy đứng lặng nhìn tro tàn mang theo quá nhiều câu hỏi bỏ ngỏ: đó là màn đốt nhà phi tang chứng cứ của kẻ thủ ác, hay là sự khởi đầu cho một cuộc dấn thân không đường lui để giải mã lời nguyền hoàng kim?'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Nhất Quỷ Nhì Ma: Nỗi Kinh Hoàng Đằng Sau Giờ Tan Trường',
+            'type' => 'preview',
+            'genre' => 'Kinh Dị',
+            'thumb' => 'assets/movie_nhatquynhima.jpg',
+            'excerpt' => 'Không khí rùng rợn được đẩy lên đến tột độ qua khung hình đầy ám ảnh bên trong căn phòng tối tăm, ẩm thấp với bùa chú vàng đỏ và những bí mật tâm linh học đường.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nhatquynhima_1.jpg',
+                    'caption' => 'Không gian tâm linh ngột ngạt với bùa chú và bàn thờ nghi ngút khói hương'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Không khí rùng rợn được đẩy lên đến tột độ qua khung hình đầy ám ảnh bên trong căn phòng tối tăm, ẩm thấp: trước bức tường gỗ cũ kỹ dán chi chít những lá bùa chú vàng đỏ, giấy tiền vàng mã và khung di ảnh mờ ảo trên bàn thờ nghi ngút khói hương, bóng lưng bất động của người phụ nữ tóc dài hiện lên như đang bị một thế lực vô hình thôi miên. Ánh đèn đỏ rực như máu hắt lên từng lá bùa đối lập hoàn toàn với mảng tối xanh lạnh lẽo nơi khung cửa bên cạnh, tạo nên một cảm giác ngột ngạt, bí bách đến nghẹt thở. Không cần bất kỳ bóng ma nào lao ra hù dọa, chính sự tĩnh lặng chết chóc của không gian tâm linh đậm màu bùa ngải ấy đã đủ sức bóp nghẹt tâm trí người xem, báo hiệu một nghi thức cấm kỵ hay một lời nguyền oan nghiệt đang từng bước nuốt chửng lấy linh hồn nhân vật.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nhatquynhima_2.jpg',
+                    'caption' => 'Đời sống học đường hiện đại với những màn "hóng biến" đặc trưng tuổi học trò'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Không chỉ gói gọn trong bầu không khí ma mị, u tối của những nghi thức tâm linh, Nhất Quỷ Nhì Ma còn tái hiện một cách cực kỳ chân thực và sống động đời sống học đường hiện đại với những màn "hóng biến" ồn ào đặc trưng của tuổi học trò. Dưới ánh sáng ban ngày tươi sáng nơi hành lang lớp học, hình ảnh nhóm nam sinh nữ sinh trong bộ đồng phục sơ mi trắng, nơ caro xanh đồng loạt há hốc mồm kinh ngạc, kẻ ôm mặt sửng sốt, người vội vàng giơ điện thoại lên quay chụp đã tạo nên một lát cắt vừa hài hước, vừa rất đời. Chính sự đan xen đầy tương phản giữa những phút giây "tám chuyện", tò mò hiếu kỳ của lứa tuổi nhất quỷ nhì ma với những bí mật rùng rợn ẩn giấu sau giờ tan trường đã khiến câu chuyện trở nên gần gũi, lôi cuốn và giữ chân khán giả từ đầu đến cuối.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_nhatquynhima_3.jpg',
+                    'caption' => 'Góc khuất rùng rợn trong ngôi trường khi màn đêm buông xuống'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Quên đi những khung hình học đường ngập tràn nắng vàng hay tiếng cười vô tư thường thấy, Nhất Quỷ Nhì Ma kéo người xem bước thẳng vào một không gian u tối, ngột ngạt và rùng rợn đến lạnh sống lưng. Ngay từ những thước phim đầu tiên, bầu không khí tâm linh ma mị đã bao trùm lấy từng góc khuất của ngôi trường khi màn đêm buông xuống. Giữa căn phòng bê tông lạnh lẽo, ẩm thấp, hình ảnh một bóng người mặc áo hoodie ngồi bất động quay lưng, bàn tay giơ lên như đang thực hiện một nghi thức kỳ bí hay rơi vào trạng thái bị thao túng giữa làn khói mờ ảo đã tạo nên một nỗi ám ảnh thị giác cực mạnh. Sự tương phản gắt gao giữa mảng tối xanh thẫm cô độc và luồng ánh sáng đỏ rực như máu hắt ra từ phía sau không chỉ báo hiệu điềm gở, mà còn ngầm khẳng định: có những ranh giới tâm linh một khi đã vô tình chạm tới thì sẽ không bao giờ có đường lui.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Chuyến Đi Nhớ Đời: Cuộc Chiến Sinh Tồn Giữa Đại Dương Cuồng Nộ',
+            'type' => 'preview',
+            'genre' => 'Gia Đình',
+            'thumb' => 'assets/movie_chuyendinhodoi.jpg',
+            'excerpt' => 'Không cần những màn hù dọa ồn ào, Chuyến Đi Nhớ Đời ngay lập tức bóp nghẹt cảm xúc người xem bằng một khung hình toàn cảnh đầy ám ảnh giữa đại dương sâu thẳm và bầu trời mây giông nặng trĩu.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_chuyendinhodoi_1.png',
+                    'caption' => 'Con tàu nhỏ bé đơn độc rẽ sóng giữa đại dương đen ngòm và bầu trời giông bão'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Không cần những màn hù dọa ồn ào, Chuyến Đi Nhớ Đời ngay lập tức bóp nghẹt cảm xúc người xem bằng một khung hình toàn cảnh đầy ám ảnh: giữa đại dương sâu thẳm đen ngòm và bầu trời mây giông nặng trĩu như sắp sập xuống, một con tàu nhỏ bé vẫn đơn độc rẽ sóng lao thẳng về phía trước. Sự đối lập choáng ngợp giữa thiên nhiên cuồng nộ, mênh mông không bến bờ với thân phận nhỏ nhoi của con người đã tạo nên một điềm báo lạnh người ngay từ phút mở đầu. Từng vệt sóng trắng xóa xé toạc mặt biển tối sẫm không chỉ mở ra một chuyến hải trình đầy bất trắc, mà còn kéo người xem bước vào một không gian ngột ngạt, cô lập hoàn toàn với thế giới bên ngoài – nơi mọi sai lầm đều phải trả giá bằng chính mạng sống của mình.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_chuyendinhodoi_2.jpg',
+                    'caption' => 'Sự hoảng loạn và căng thẳng tột độ trên khoang thuyền khi gặp bão dữ'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Thế nhưng, trên mặt nước mênh mông, ranh giới giữa sự bình yên và hiểm nguy chỉ cách nhau một cơn giông bất chợt. Khi con thuyền gặp sự cố chết máy, lạc hướng giữa vùng nước sâu mênh mông không một bóng người, thời tiết đột ngột chuyển xấu với những cơn sóng dữ cuộn trào và mưa giông xối xả, chuyến đi lập tức biến thành cuộc chiến sinh tồn nghẹt thở. Không còn tiếng cười đùa, thay vào đó là sự hoảng loạn, lạnh cóng và nỗi sợ hãi tột độ khi con thuyền nhỏ bé chao đảo chực chờ lật úp. Giữa ranh giới mong manh của sự sống và cái chết, áp lực khủng khiếp đã lột trần bản chất thật của từng con người: những mâu thuẫn ngầm, sự ích kỷ bản năng và cả những bí mật giấu kín bấy lâu nay bắt đầu bùng nổ ngay trên khoang thuyền chật hẹp.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_chuyendinhodoi_3.jpg',
+                    'caption' => 'Khoảnh khắc bình yên khi bình minh ló dạng sau đêm bão tố dữ dội'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Điểm đắt giá nhất của Chuyến Đi Nhớ Đời nằm ở cách bộ phim bóc tách sự chuyển biến tâm lý con người khi bị dồn vào đường cùng giữa biển nước bao la. Đứng trước lựa chọn sinh tử, mỗi nhân vật buộc phải gạt bỏ cái tôi cá nhân để nắm lấy tay nhau cùng vượt qua cơn hoạn nạn. Hình ảnh con thuyền trầy xước, lặng lẽ trôi dạt trong ánh bình minh đầu tiên ló dạng sau đêm bão tố, cùng những con người kiệt sức nhưng vẫn bình an bên nhau mang lại cảm giác vỡ òa đầy xúc động. Khép lại bộ phim, Chuyến Đi Nhớ Đời để lại dư âm sâu lắng về giá trị của tình bạn, lòng bao dung và bài học trưởng thành đắt giá: sau mọi giông bão cuộc đời, thứ giữ ta không gục ngã chính là sự tử tế và những người sẵn sàng ở lại bên ta đến phút cuối cùng.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Kỷ Băng Hà: Điểm Bùng Nổ – Sự Trở Lại Của Bộ Ba Thời Tiền Sử',
+            'type' => 'preview',
+            'genre' => 'Hoạt Hình',
+            'thumb' => 'assets/movie_kybangha.jpg',
+            'excerpt' => 'Sau hơn một thập kỷ vắng bóng trên màn ảnh rộng, thương hiệu hoạt hình huyền thoại gắn liền với tuổi thơ của hàng triệu khán giả chính thức tái xuất với phần phim thứ 6 mang tên Kỷ Băng Hà: Điểm Bùng Nổ (Ice Age: Boiling Point, dự kiến khởi chiếu đầu năm 2027).',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_kybangha_1.jpg',
+                    'caption' => 'Bộ ba Manny, Diego, Sid cùng cả bầy đàn tái xuất trong Kỷ Băng Hà: Điểm Bùng Nổ'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sau hơn một thập kỷ vắng bóng trên màn ảnh rộng, thương hiệu hoạt hình huyền thoại gắn liền với tuổi thơ của hàng triệu khán giả chính thức tái xuất với phần phim thứ 6 mang tên Kỷ Băng Hà: Điểm Bùng Nổ (Ice Age: Boiling Point, dự kiến khởi chiếu đầu năm 2027). Đúng như tên gọi đầy sức nóng của mình, bộ phim đánh dấu một bước ngoặt ngoạn mục về mặt bối cảnh: tạm rời xa những cánh đồng băng tuyết trắng xóa quen thuộc, bầy đàn của voi ma mút Manny buộc phải dấn thân vào những góc khuất chưa từng được khám phá của Thế Giới Đã Mất. Tại đây, băng giá nhường chỗ cho những dãy núi lửa sục sôi, những dòng sông dung nham đỏ rực và những cột hơi nước khổng lồ phun trào từ lòng đất. Sự đối lập thị giác đầy choáng ngợp giữa những sinh vật của kỷ băng hà và một thế giới rực lửa đã ngay lập tức thổi một luồng sinh khí mới mẻ, kịch tính vào loạt phim vốn đã rất quen thuộc.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_kybangha_2.jpg',
+                    'caption' => 'Chú sóc Scrat và nỗi ám ảnh hạt dẻ bất diệt trở lại đầy duyên dáng'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Dù bối cảnh có thay đổi khắc nghiệt đến đâu, linh hồn của Kỷ Băng Hà vẫn nằm trọn ở sự tung hứng duyên dáng và tình cảm gia đình ấm áp của bộ ba kinh điển: Manny cộc cằn nhưng giàu trách nhiệm, hổ răng kiếm Diego điềm tĩnh và chàng lười Sid lắm lời, hậu đậu. Chuyến phiêu lưu tiến sâu vào vùng lõi núi lửa liên tục đẩy cả nhóm vào những tình huống "dở khóc dở cười", từ những màn chạy trốn thót tim khỏi dòng nham thạch đang dâng cao cho đến cuộc chạm trán bất đắc dĩ với những loài khủng long và sinh vật tiền sử kỳ dị. Tất nhiên, không thể thiếu sự góp mặt của chú sóc Scrat cùng nỗi ám ảnh hạt dẻ bất diệt – nhân vật luôn vô tình châm ngòi cho mọi thảm họa địa chất kinh thiên động địa, mang lại những tràng cười sảng khoái xuyên suốt hành trình.'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Hơn cả một chuyến phiêu lưu giải trí mãn nhãn với kỹ xảo hiện đại, Kỷ Băng Hà: Điểm Bùng Nổ còn là câu chuyện cảm động về sự thích nghi và sức mạnh của tình thân khi đối mặt với sự thay đổi của thời cuộc. Khi thế giới xung quanh liên tục rung chuyển và mọi vùng an toàn đều bị phá vỡ, thứ duy nhất giữ cho cả bầy đàn đứng vững chính là sự gắn kết không bao giờ tách rời. Với sự trở lại của dàn diễn viên lồng tiếng nguyên bản từng làm nên tên tuổi cho loạt phim, Kỷ Băng Hà: Điểm Bùng Nổ hứa hẹn sẽ là món quà điện ảnh rực rỡ, tràn ngập tiếng cười và cảm xúc dành cho mọi thế hệ khán giả vào dịp đầu năm 2027.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Viên Đạn Cuối Cùng: Áp Lực Đỉnh Cao Và Khoảnh Khắc Định Mệnh',
+            'type' => 'preview',
+            'genre' => 'Tâm Lý',
+            'thumb' => 'assets/movie_viendancuoicung.jpg',
+            'excerpt' => 'Khán giả như được dẫn dắt qua trọn vẹn cung bậc cảm xúc của hành trình chinh phục đỉnh cao vinh quang trong bộ môn bắn súng đầy khắc nghiệt.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_viendancuoicung_1.jpg',
+                    'caption' => 'Khoảnh khắc tập trung cao độ trên trường bắn trong Viên Đạn Cuối Cùng'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Khán giả như được dẫn dắt qua trọn vẹn cung bậc cảm xúc của hành trình chinh phục đỉnh cao vinh quang trong bộ môn bắn súng đầy khắc nghiệt. Ở phía sau ánh hào quang của trường bắn là căn phòng tập trầm mặc, nơi người huấn luyện viên tận tụy đứng trước tấm bảng xanh chi chít những dòng phấn ghi lại từng cột mốc điểm số, từng phương án chiến thuật và cả khát vọng cháy bỏng hướng về tấm huy chương vàng Olympic gắn liền với hình ảnh lá cờ đỏ sao vàng thiêng liêng. Mỗi nét vẽ trên bảng không chỉ là bài toán kỹ thuật khô khan, mà còn là tâm huyết, là sự đồng hành lặng thầm của người thầy luôn dõi theo từng nhịp thở và sự ổn định tâm lý của học trò trước ngưỡng cửa lịch sử.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_viendancuoicung_2.jpg',
+                    'caption' => 'Người huấn luyện viên tận tụy bên tấm bảng chiến thuật hướng tới huy chương vàng Olympic'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Khán giả như được dẫn dắt qua trọn vẹn cung bậc cảm xúc của hành trình chinh phục đỉnh cao vinh quang trong bộ môn bắn súng đầy khắc nghiệt. Ở phía sau ánh hào quang của trường bắn là căn phòng tập trầm mặc, nơi người huấn luyện viên tận tụy đứng trước tấm bảng xanh chi chít những dòng phấn ghi lại từng cột mốc điểm số, từng phương án chiến thuật và cả khát vọng cháy bỏng hướng về tấm huy chương vàng Olympic gắn liền với hình ảnh lá cờ đỏ sao vàng thiêng liêng. Mỗi nét vẽ trên bảng không chỉ là bài toán kỹ thuật khô khan, mà còn là tâm huyết, là sự đồng hành lặng thầm của người thầy luôn dõi theo từng nhịp thở và sự ổn định tâm lý của học trò trước ngưỡng cửa lịch sử.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_viendancuoicung_3.jpg',
+                    'caption' => 'Hình ảnh đối thủ trên bục vinh quang thắp lên ngọn lửa quyết tâm chinh phục đỉnh cao'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => "Để có được bản lĩnh ấy, động lực không chỉ đến từ những buổi tập luyện cô độc mà còn được thắp lửa từ chính hình ảnh đối thủ rạng rỡ bước lên bục nhận tấm huy chương danh giá cùng bó hoa chiến thắng. Khoảnh khắc chứng kiến đối thủ chạm tay vào đỉnh cao ấy không làm nhân vật chính chùn bước, trái lại trở thành ngọn lửa thôi thúc anh nhìn lại chính mình, biến sự ngưỡng mộ và khát khao chinh phục thành quyết tâm tập luyện gấp bội để vượt qua cái bóng của những người đi trước.\n\nViên Đạn Cuối Cùng không đơn thuần là một bộ phim về thể thao hay những màn so tài kịch tính, mà còn là bản anh hùng ca giàu cảm xúc về tình thầy trò gắn bó, về lòng tự tôn dân tộc và niềm tin mãnh liệt rằng chỉ cần giữ vững mục tiêu, mọi giấc mơ lớn đều có thể chạm tới."
+                ]
+            ]
+        ],
+        [
+            'title' => 'Werwulf Ma Sói: Lời Nguyền Trăng Tròn Nơi Rừng Sâu',
+            'type' => 'preview',
+            'genre' => 'Kinh Dị',
+            'thumb' => 'assets/movie_werwulf.jpg',
+            'excerpt' => 'Sau thành công vang dội của Nosferatu, bậc thầy dòng phim kinh dị nghệ thuật Robert Eggers tiếp tục đưa khán giả bước vào một thế giới hắc ám, nguyên thủy và tàn nhẫn hơn bao giờ hết mang tên Werwulf.',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_werwulf_1.jpg',
+                    'caption' => 'Khung hình u ám, lạnh lẽo vùng nông thôn nước Anh thế kỷ 14 trong Werwulf'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sau thành công vang dội của Nosferatu, bậc thầy dòng phim kinh dị nghệ thuật Robert Eggers tiếp tục đưa khán giả bước vào một thế giới hắc ám, nguyên thủy và tàn nhẫn hơn bao giờ hết mang tên Werwulf. Bỏ qua những truyền thuyết ma sói hiện đại bóng bẩy, bộ phim kéo người xem ngược dòng thời gian về vùng nông thôn nước Anh thế kỷ 14 – một thế giới chỉ toàn bùn đất, mưa lạnh, sương mù dày đặc và sự mê tín đến cực đoan. Từng khung hình vuông vức quay bằng phim nhựa 35mm phủ lên vạn vật một lớp màu nhợt nhạt, lạnh lẽo và bệnh hoạn, khiến người xem có cảm giác như đang chứng kiến một bức tranh khắc gỗ thời Trung cổ bước ra đời thực. Ở nơi đó, con người sống thu mình bên những đống lửa tàn, nơm nớp lo sợ trước tiếng hú vang vọng từ những cánh rừng già đầy ma quỷ.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_werwulf_2.jpg',
+                    'caption' => 'Bi kịch gia đình và sự giằng xé nhân tính giữa lời nguyền khế ước quỷ dữ'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Điểm khiến Werwulf trở nên ám ảnh và khác biệt hoàn toàn nằm ở bản chất của lời nguyền. Trong thế giới của Robert Eggers, không ai vô tình trở thành ma sói chỉ vì một vết cắn dưới ánh trăng tròn; hóa thú ở đây là kết quả của một khế ước kinh hoàng – khi con người tự nguyện đánh đổi linh hồn cho Quỷ dữ. Nhân vật chính (do Aaron Taylor-Johnson thủ vai) hiện lên như một cái xác rỗng không linh hồn, sống trong sự giằng xé thể xác lẫn tinh thần tột cùng khi bản năng quái thú từng ngày nuốt chửng nhân tính. Giữa vũng lầy của tội lỗi và sự đọa đày, sợi dây duy nhất níu giữ anh lại với phần "người" chính là tình yêu dành cho người vợ tảo tần (Lily-Rose Depp) và những đứa con thơ – những người đang đứng trước nguy cơ bị chính con quái vật bên trong anh hủy diệt.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_werwulf_3.jpg',
+                    'caption' => 'Cuộc đi săn đẫm máu giữa rừng sâu đầy tuyệt vọng trong Werwulf'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Khi nỗi kinh hoàng bao trùm cả thị trấn, cuộc đi săn đẫm máu chính thức bắt đầu với sự xuất hiện của gã thợ săn tàn nhẫn (Willem Dafoe). Không có những màn biến hình kỹ xảo hào nhoáng hay những pha hành động siêu anh hùng, Werwulf lột tả sự tàn bạo một cách trần trụi, ghê rợn và đầy tuyệt vọng. Cuộc đối đầu giữa thợ săn, quái thú và bóng ma của Quỷ dữ không chỉ là cuộc chiến sinh tồn giữa bùn máu, mà còn là bi kịch về sự cứu rỗi và cái giá của tội lỗi. Đúng như lời đạo diễn từng khẳng định đây là kịch bản đen tối nhất ông từng viết, Werwulf hứa hẹn sẽ là một trải nghiệm điện ảnh nặng đô, ám ảnh và lạnh sống lưng bậc nhất dịp cuối năm.'
+                ]
+            ]
+        ],
+        [
+            'title' => 'Gatto: Cuộc Phiêu Lưu Của Mèo Nero Giữa Thành Phố Venice',
+            'type' => 'preview',
+            'genre' => 'Hoạt Hình',
+            'thumb' => 'assets/movie_gatto.jpg',
+            'excerpt' => 'Sau thành công đầy chất thơ của Luca, đạo diễn Enrico Casarosa một lần nữa đưa khán giả trở lại nước Ý mộng mơ qua siêu phẩm hoạt hình Gatto (dự kiến ra mắt tháng 3/2027).',
+            'content_blocks' => [
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_gatto_1.jpg',
+                    'caption' => 'Thành phố sông nước Venice cổ kính như một bức tranh sơn dầu biết chuyển động trong Gatto'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Sau thành công đầy chất thơ của Luca, đạo diễn Enrico Casarosa một lần nữa đưa khán giả trở lại nước Ý mộng mơ qua siêu phẩm hoạt hình Gatto (dự kiến ra mắt tháng 3/2027). Rời xa vùng biển Portorosso ngập nắng, lần này ống kính của Pixar hướng về thành phố sông nước Venice cổ kính – nơi những con kênh đào uốn lượn, những cây cầu đá rêu phong và các ngõ nhỏ chằng chịt hiện lên hệt như một bức tranh sơn dầu biết chuyển động. Giữa không gian đậm chất nghệ thuật ấy, nhân vật chính Nero – một chú mèo đen mang tiếng xấu vì những định kiến mê tín dị đoan của người dân địa phương – hiện lên vừa cô độc, vừa tinh nghịch. Bằng việc lần đầu tiên kết hợp kỹ xảo 3D hiện đại với nét cọ vẽ tay 2D truyền thống, Gatto hứa hẹn mang đến một trải nghiệm thị giác ấm áp, hoài niệm và đầy mê hoặc ngay từ những giây phút đầu tiên.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_gatto_2.jpg',
+                    'caption' => 'Thế giới ngầm của loài mèo với gã trùm Rocco đầy quyền lực tại Venice'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Tuy nhiên, cuộc sống của Nero tại Venice hoàn toàn không phải là chuỗi ngày dạo chơi thư thái. Đằng sau vẻ ngoài lãng mạn của thành phố du lịch là một "thế giới ngầm" của loài mèo được vận hành bởi những quy tắc khắc nghiệt. Sau nhiều năm lang bạt và vô tình đánh mất tới 8 trên 9 mạng sống của mình, Nero rơi vào cảnh nợ nần chồng chất với Rocco – gã trùm mèo xã hội đen đầy quyền lực và nguy hiểm của vùng. Không chỉ phải tìm cách xoay xở để giữ lấy mạng sống duy nhất còn lại, chú mèo sợ nước này còn bất đắc dĩ bị cuốn vào cuộc sống của Maja, một nữ nghệ sĩ đường phố nhận nuôi cậu ngoài ý muốn. Sự đối lập giữa những màn rượt đuổi kịch tính dưới bóng tối của băng đảng và những khoảnh khắc êm đềm bên tiếng nhạc đường phố đã tạo nên nhịp điệu vừa hài hước, vừa căng thẳng cho bộ phim.'
+                ],
+                [
+                    'type' => 'image',
+                    'src' => 'assets/review_gatto_3.jpg',
+                    'caption' => 'Tình bạn bất ngờ giữa Nero và nữ nghệ sĩ đường phố Maja bên tiếng đàn violin'
+                ],
+                [
+                    'type' => 'text',
+                    'content' => 'Ẩn sau câu chuyện phiêu lưu kỳ thú của loài mèo, Gatto thực chất là một hành trình chiêm nghiệm sâu sắc về ý nghĩa của sự tồn tại – đặc trưng làm nên thương hiệu của Pixar. Khi chỉ còn duy nhất một cơ hội sống cuối cùng, Nero buộc phải đối diện với câu hỏi lớn nhất đời mình: Liệu 8 kiếp trước có đang trôi qua vô nghĩa, và thế nào mới là sống một cuộc đời trọn vẹn? Tình bạn bất ngờ với cô nghệ sĩ đường phố Maja cùng những người bạn kỳ quặc nơi góc phố Venice dần giúp Nero nhận ra giá trị thực sự của sự gắn kết, âm nhạc và lòng dũng cảm. Gatto không chỉ là một bộ phim hoạt hình giải trí đơn thuần, mà là một lời nhắc nhở dịu dàng dành cho bất kỳ ai đang chênh vênh giữa dòng đời: đôi khi, bạn phải đi qua những lạc lối và mất mát mới thực sự tìm thấy lý do khiến trái tim mình rung động.'
+                ]
+            ]
+        ],
     ];
 
     private $perPage = 10;
 
-    private function decorate($idx, $r) {
-        $r['id'] = $idx + 1;
+    // Ánh xạ 40 bài viết -> movie_id tương ứng trong bảng movies
+    private static $reviewMovieMap = [
+        1 => 3,   2 => 2,   3 => 25,  4 => 21,  5 => 8,
+        6 => 1,   7 => 5,   8 => 4,   9 => 9,   10 => 10,
+        11 => 12, 12 => 14, 13 => 18, 14 => 15, 15 => 23,
+        16 => 6,  17 => 20, 18 => 7,  19 => 11, 20 => 13,
+        21 => 16, 22 => 19, 23 => 27, 24 => 17, 25 => 22,
+        26 => 24, 27 => 26, 28 => 28, 29 => 30, 30 => 29,
+        31 => 31, 32 => 32, 33 => 33, 34 => 34, 35 => 35,
+        36 => 36, 37 => 37, 38 => 38, 39 => 39, 40 => 40,
+    ];
+
+    private function decorate($idx, $r, array $movieMetaMap = []) {
+        $id = $idx + 1;
+        $r['id'] = $id;
+        $type = $r['type'] ?? 'review';
+        $prefix = ($type === 'preview') ? '[Preview] ' : '[Review] ';
+        if (strpos($r['title'], '[Review]') !== 0 && strpos($r['title'], '[Preview]') !== 0) {
+            $r['title'] = $prefix . $r['title'];
+        }
+        $r['type'] = $type;
         if (empty($r['thumb'])) {
-            $r['thumb'] = 'https://picsum.photos/seed/review' . ($idx + 1) . '/480/300';
+            $r['thumb'] = 'https://picsum.photos/seed/review' . $id . '/480/300';
         }
         $r['likes'] = 120 + (($idx * 37) % 500);
-        $r['views'] = 1500 + (($idx * 913) % 9000);
+        if ($type === 'preview') {
+            $r['views'] = 100 + ((($idx - 30) * 19) % 116);
+        } else {
+            $r['views'] = 220 + (($idx * 137) % 281);
+        }
+
+        $movieId = self::$reviewMovieMap[$id] ?? 0;
+        $meta = $movieMetaMap[$movieId] ?? null;
+        $r['movie_id'] = $movieId;
+        $r['movie_status'] = $meta['status'] ?? 'now_showing';
+        $r['release_date'] = $meta['release_date'] ?? '2026-01-01';
+        $r['rating'] = $meta['rating'] ?? '8.5';
         return $r;
     }
 
@@ -1416,12 +1801,45 @@ class ReviewModel {
         return (int)ceil(count($this->reviews) / $this->perPage);
     }
 
-    public function getReviews($page = 1, $genre = '') {
+    public function getReviews($page = 1, $type = '', $status = '', $sort = 'newest', array $movies = []) {
+        $movieMetaMap = [];
+        foreach ($movies as $m) {
+            $movieMetaMap[(int)$m['id']] = $m;
+        }
+
         $list = [];
         foreach ($this->reviews as $idx => $r) {
-            if ($genre !== '' && $r['genre'] !== $genre) continue;
-            $list[] = $this->decorate($idx, $r);
+            $item = $this->decorate($idx, $r, $movieMetaMap);
+            if ($type !== '' && $item['type'] !== $type) {
+                continue;
+            }
+            if ($status !== '' && $item['movie_status'] !== $status) {
+                continue;
+            }
+            $list[] = $item;
         }
+
+        $today = date('Y-m-d');
+        usort($list, function ($a, $b) use ($sort, $today) {
+            if ($sort === 'most_viewed') {
+                return ($b['views'] <=> $a['views']) ?: ($a['id'] <=> $b['id']);
+            }
+            if ($sort === 'best_rated') {
+                $cmp = ((float)$b['rating']) <=> ((float)$a['rating']);
+                return $cmp !== 0 ? $cmp : ($b['likes'] <=> $a['likes']);
+            }
+            // Mặc định: Mới Nhất — tính ngày khởi chiếu từ hôm nay đổ về 2025
+            $da = (string)$a['release_date'];
+            $db = (string)$b['release_date'];
+            $aInRange = ($da >= '2025-01-01' && $da <= $today) ? 1 : 0;
+            $bInRange = ($db >= '2025-01-01' && $db <= $today) ? 1 : 0;
+            if ($aInRange !== $bInRange) {
+                return $bInRange <=> $aInRange;
+            }
+            $cmp = strcmp($db, $da);
+            return $cmp !== 0 ? $cmp : ($a['id'] <=> $b['id']);
+        });
+
         $totalPages = max(1, (int)ceil(count($list) / $this->perPage));
         $page = max(1, min($page, $totalPages));
         return [
@@ -1434,6 +1852,71 @@ class ReviewModel {
     public function getReviewById($id) {
         $idx = (int)$id - 1;
         return isset($this->reviews[$idx]) ? $this->decorate($idx, $this->reviews[$idx]) : null;
+    }
+
+    // Lấy 4 bài viết [Review] liên quan cho trang chi tiết phim (tuyệt đối không lấy bài Preview)
+    public function getRelatedReviewsForMovie(int $movieId, int $limit = 4): array {
+        $matched = [];
+        $others = [];
+        foreach ($this->reviews as $idx => $r) {
+            $item = $this->decorate($idx, $r);
+            if (($item['type'] ?? 'review') !== 'review') {
+                continue;
+            }
+            if ((int)$item['movie_id'] === $movieId) {
+                $matched[] = $item;
+            } else {
+                $others[] = $item;
+            }
+        }
+        return array_slice(array_merge($matched, $others), 0, $limit);
+    }
+
+    public static function ensureLikesTable(PDO $db): void {
+        static $ready = false;
+        if ($ready) {
+            return;
+        }
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS review_likes (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                review_id INT NOT NULL,
+                user_id INT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY uniq_review_user (review_id, user_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+        $ready = true;
+    }
+
+    public function getLikeStats(PDO $db, ?int $userId = null): array {
+        self::ensureLikesTable($db);
+        $counts = [];
+        $rows = $db->query("SELECT review_id, COUNT(*) AS cnt FROM review_likes GROUP BY review_id")->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($rows as $r) {
+            $counts[(int)$r['review_id']] = (int)$r['cnt'];
+        }
+
+        $likedIds = [];
+        if ($userId !== null && $userId > 0) {
+            $stmt = $db->prepare("SELECT review_id FROM review_likes WHERE user_id = ?");
+            $stmt->execute([$userId]);
+            foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $rid) {
+                $likedIds[(int)$rid] = true;
+            }
+        }
+
+        return ['counts' => $counts, 'liked_ids' => $likedIds];
+    }
+
+    public function addCustomerLike(PDO $db, int $reviewId, int $userId): int {
+        self::ensureLikesTable($db);
+        $stmt = $db->prepare("INSERT IGNORE INTO review_likes (review_id, user_id) VALUES (?, ?)");
+        $stmt->execute([$reviewId, $userId]);
+
+        $cntStmt = $db->prepare("SELECT COUNT(*) FROM review_likes WHERE review_id = ?");
+        $cntStmt->execute([$reviewId]);
+        return (int)$cntStmt->fetchColumn();
     }
 }
 
