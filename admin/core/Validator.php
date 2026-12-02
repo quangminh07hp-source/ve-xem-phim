@@ -1,7 +1,5 @@
 <?php
-/**
- * Bộ kiểm tra dữ liệu phía backend. Mỗi trường chỉ giữ lỗi đầu tiên.
- */
+// Lớp kiểm tra dữ liệu đầu vào (Validation) dùng chung cho Admin
 class Validator {
     private $data;
     private $errors = [];
@@ -47,12 +45,11 @@ class Validator {
 
     public function email($field, $label = 'Email') {
         if (!$this->blank($field) && !filter_var($this->value($field), FILTER_VALIDATE_EMAIL)) {
-            $this->fail($field, "$label không đúng định dạng (VD: ten@gmail.com).");
+            $this->fail($field, "$label không đúng định dạng.");
         }
         return $this;
     }
 
-    /** Số điện thoại Việt Nam: 10 số, bắt đầu bằng 0 (di động hoặc cố định) */
     public function phone($field, $label = 'Số điện thoại') {
         if (!$this->blank($field) && !preg_match('/^0\d{9,10}$/', preg_replace('/[\s.\-]/', '', $this->value($field)))) {
             $this->fail($field, "$label không hợp lệ (10–11 chữ số, bắt đầu bằng 0).");
@@ -61,40 +58,25 @@ class Validator {
     }
 
     public function integer($field, $label, $min = null, $max = null) {
-        if ($this->blank($field)) {
-            return $this;
-        }
+        if ($this->blank($field)) return $this;
         $v = $this->value($field);
-        if (!preg_match('/^-?\d+$/', (string)$v)) {
-            return $this->fail($field, "$label phải là số nguyên.");
-        }
-        if ($min !== null && (int)$v < $min) {
-            return $this->fail($field, "$label phải lớn hơn hoặc bằng $min.");
-        }
-        if ($max !== null && (int)$v > $max) {
-            return $this->fail($field, "$label không được lớn hơn $max.");
-        }
+        if (!preg_match('/^-?\d+$/', (string)$v)) return $this->fail($field, "$label phải là số nguyên.");
+        if ($min !== null && (int)$v < $min)      return $this->fail($field, "$label phải từ $min trở lên.");
+        if ($max !== null && (int)$v > $max)      return $this->fail($field, "$label không được vượt quá $max.");
         return $this;
     }
 
     public function positiveMoney($field, $label = 'Giá tiền') {
-        if ($this->blank($field)) {
-            return $this;
-        }
+        if ($this->blank($field)) return $this;
         $v = str_replace(['.', ',', ' '], '', (string)$this->value($field));
-        if (!preg_match('/^\d+$/', $v) || (int)$v <= 0) {
-            return $this->fail($field, "$label phải là số dương.");
-        }
-        if ((int)$v > 100000000) {
-            return $this->fail($field, "$label quá lớn.");
+        if (!preg_match('/^\d+$/', $v) || (int)$v <= 0 || (int)$v > 100000000) {
+            return $this->fail($field, "$label không hợp lệ.");
         }
         return $this;
     }
 
     public function date($field, $label) {
-        if ($this->blank($field)) {
-            return $this;
-        }
+        if ($this->blank($field)) return $this;
         $d = DateTime::createFromFormat('Y-m-d', $this->value($field));
         if (!$d || $d->format('Y-m-d') !== $this->value($field)) {
             $this->fail($field, "$label không hợp lệ.");
@@ -104,7 +86,7 @@ class Validator {
 
     public function time($field, $label) {
         if (!$this->blank($field) && !preg_match('/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', $this->value($field))) {
-            $this->fail($field, "$label không hợp lệ (định dạng HH:MM).");
+            $this->fail($field, "$label không hợp lệ (HH:MM).");
         }
         return $this;
     }
@@ -118,17 +100,14 @@ class Validator {
 
     public function url($field, $label) {
         if (!$this->blank($field) && !filter_var($this->value($field), FILTER_VALIDATE_URL)) {
-            $this->fail($field, "$label phải là đường dẫn hợp lệ (bắt đầu bằng http:// hoặc https://).");
+            $this->fail($field, "$label phải là đường dẫn URL hợp lệ.");
         }
         return $this;
     }
 
-    /** Kiểm tra trùng giá trị trong bảng (bỏ qua bản ghi đang sửa) */
     public function unique($field, $table, $column, $label, $ignoreId = null, array $extraWhere = []) {
-        if ($this->blank($field)) {
-            return $this;
-        }
-        $sql = "SELECT COUNT(*) FROM `$table` WHERE `$column` = ?";
+        if ($this->blank($field)) return $this;
+        $sql    = "SELECT COUNT(*) FROM `$table` WHERE `$column` = ?";
         $params = [$this->value($field)];
         foreach ($extraWhere as $col => $val) {
             $sql .= " AND `$col` = ?";
@@ -146,11 +125,8 @@ class Validator {
         return $this;
     }
 
-    /** Kiểm tra id tham chiếu tồn tại */
     public function exists($field, $table, $label) {
-        if ($this->blank($field)) {
-            return $this;
-        }
+        if ($this->blank($field)) return $this;
         $stmt = db()->prepare("SELECT COUNT(*) FROM `$table` WHERE id = ?");
         $stmt->execute([$this->value($field)]);
         if ((int)$stmt->fetchColumn() === 0) {
@@ -159,16 +135,7 @@ class Validator {
         return $this;
     }
 
-    public function addError($field, $message) {
-        return $this->fail($field, $message);
-    }
-
-    public function passes() {
-        return empty($this->errors);
-    }
-
-    public function errors() {
-        return $this->errors;
-    }
+    public function addError($field, $message) { return $this->fail($field, $message); }
+    public function passes()                   { return empty($this->errors); }
+    public function errors()                   { return $this->errors; }
 }
-

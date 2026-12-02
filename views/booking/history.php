@@ -1,6 +1,6 @@
 <section class="history-section">
     <div class="section-header">
-        <h2>🎟️ Lịch Sử Vé Đã Đặt Của Bạn</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">confirmation_number</span> Lịch Sử Vé Đã Đặt Của Bạn</h2>
         <span class="badge-count">Tổng cộng <?= count($bookings) ?> đơn đặt vé</span>
     </div>
 
@@ -31,10 +31,10 @@
                             <span class="status-badge" style="<?= $badgeStyle ?>"><?= htmlspecialchars($pStatus) ?></span>
                         </div>
                         <h3><?= htmlspecialchars($b['movie_title']) ?></h3>
-                        <p><strong>🏢 Rạp:</strong> <?= htmlspecialchars($b['cinema_name']) ?> - <strong><?= htmlspecialchars($b['room_name']) ?></strong></p>
-                        <p><strong>📅 Suất chiếu:</strong> <?= substr($b['show_time'], 0, 5) ?> | Ngày <?= date('d/m/Y', strtotime($b['show_date'])) ?></p>
-                        <p><strong>💺 Ghế ngồi:</strong> <span class="highlight-text"><?= htmlspecialchars($b['seats']) ?></span></p>
-                        <p><strong>💳 Phương thức:</strong> <?= htmlspecialchars($b['payment_method']) ?> | <strong>Ngày đặt:</strong> <?= date('H:i d/m/Y', strtotime($b['created_at'])) ?></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">apartment</span> Rạp:</strong> <?= htmlspecialchars($b['cinema_name']) ?> - <strong><?= htmlspecialchars($b['room_name']) ?></strong></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">calendar_month</span> Suất chiếu:</strong> <?= substr($b['show_time'], 0, 5) ?> | Ngày <?= date('d/m/Y', strtotime($b['show_date'])) ?></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">event_seat</span> Ghế ngồi:</strong> <span class="highlight-text"><?= htmlspecialchars($b['seats']) ?></span></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">credit_card</span> Phương thức:</strong> <?= htmlspecialchars($b['payment_method']) ?> | <strong>Ngày đặt:</strong> <?= date('H:i d/m/Y', strtotime($b['created_at'])) ?></p>
                     </div>
                     <div class="history-right">
                         <div class="price-big"><?= number_format($b['total_price'], 0, ',', '.') ?>đ</div>

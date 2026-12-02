@@ -48,7 +48,7 @@
         <h2>Danh sách bình luận (<?= (int)$total ?>)</h2>
         <form method="POST" action="<?= url('comments', ['do' => 'scan']) ?>">
             <?= csrf_field() ?>
-            <button class="btn btn-light">🛡️ Quét kiểm duyệt nội dung không phù hợp</button>
+            <button class="btn btn-light"><span class="material-symbols-outlined mi" aria-hidden="true">shield</span> Quét kiểm duyệt nội dung không phù hợp</button>
         </form>
     </div>
 
@@ -82,7 +82,7 @@
                 <tr>
                     <td><strong><?= e($c['fullname']) ?></strong><div class="muted small"><?= e($c['email']) ?></div></td>
                     <td><?= e($c['movie_title']) ?></td>
-                    <td class="nowrap">⭐ <?= (int)$c['rating'] ?>/5</td>
+                    <td class="nowrap"><span class="material-symbols-outlined mi mi-fill" aria-hidden="true">star</span> <?= (int)$c['rating'] ?>/5</td>
                     <td>
                         <?= e($c['content']) ?>
                         <?php if (contains_banned_words($c['content'])): ?><?= badge('Từ ngữ nhạy cảm', 'danger') ?><?php endif; ?>

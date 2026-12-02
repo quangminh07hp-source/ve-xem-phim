@@ -2,22 +2,22 @@
 $me = Auth::user();
 $currentPage = $_GET['page'] ?? 'dashboard';
 $menu = [
-    ['dashboard', '📊', 'Tổng quan'],
-    ['stats', '📈', 'Thống kê'],
+    ['dashboard', '<span class="material-symbols-outlined mi" aria-hidden="true">dashboard</span>', 'Tổng quan'],
+    ['stats', '<span class="material-symbols-outlined mi" aria-hidden="true">trending_up</span>', 'Thống kê'],
     ['__group', 'Vận hành'],
-    ['bookings', '🎟️', 'Đơn đặt vé'],
-    ['combo_orders', '🍿', 'Lịch sử đồ ăn'],
-    ['showtimes', '🕒', 'Suất chiếu'],
+    ['bookings', '<span class="material-symbols-outlined mi" aria-hidden="true">confirmation_number</span>', 'Đơn đặt vé'],
+    ['combo_orders', '<span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span>', 'Lịch sử đồ ăn'],
+    ['showtimes', '<span class="material-symbols-outlined mi" aria-hidden="true">schedule</span>', 'Suất chiếu'],
     ['__group', 'Nội dung'],
-    ['movies', '🎬', 'Phim'],
-    ['genres', '🏷️', 'Thể loại'],
-    ['comments', '💬', 'Bình luận'],
+    ['movies', '<span class="material-symbols-outlined mi" aria-hidden="true">movie</span>', 'Phim'],
+    ['genres', '<span class="material-symbols-outlined mi" aria-hidden="true">sell</span>', 'Thể loại'],
+    ['comments', '<span class="material-symbols-outlined mi" aria-hidden="true">chat</span>', 'Bình luận'],
     ['__group', 'Cơ sở vật chất'],
-    ['cinemas', '🏢', 'Rạp chiếu'],
-    ['rooms', '🚪', 'Phòng chiếu'],
+    ['cinemas', '<span class="material-symbols-outlined mi" aria-hidden="true">apartment</span>', 'Rạp chiếu'],
+    ['rooms', '<span class="material-symbols-outlined mi" aria-hidden="true">meeting_room</span>', 'Phòng chiếu'],
     ['__group', 'Hệ thống'],
-    ['users', '👥', 'Người dùng'],
-    ['roles', '🔐', 'Phân quyền'],
+    ['users', '<span class="material-symbols-outlined mi" aria-hidden="true">group</span>', 'Người dùng'],
+    ['roles', '<span class="material-symbols-outlined mi" aria-hidden="true">lock</span>', 'Phân quyền'],
 ];
 // Lọc menu theo quyền (backend vẫn kiểm tra lại ở từng controller)
 $visible = [];
@@ -42,7 +42,8 @@ foreach ($menu as $item) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?: 'Quản trị') ?> - MOFLIX Admin</title>
-    <link rel="stylesheet" href="assets/admin.css?v=3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="assets/admin.css?v=4">
 </head>
 <body>
 <div class="admin-shell">
@@ -63,13 +64,13 @@ foreach ($menu as $item) {
             <?php endforeach; ?>
         </nav>
         <div class="sidebar-foot">
-            <a href="../index.php" target="_blank">🌐 Xem trang khách hàng</a>
+            <a href="../index.php" target="_blank"><span class="material-symbols-outlined mi" aria-hidden="true">public</span> Xem trang khách hàng</a>
         </div>
     </aside>
 
     <div class="main">
         <header class="topbar">
-            <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Menu">☰</button>
+            <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Menu"><span class="material-symbols-outlined mi" aria-hidden="true">menu</span></button>
             <h1 class="page-title"><?= e($title) ?></h1>
             <div class="topbar-user">
                 <div class="avatar"><?= e(mb_strtoupper(mb_substr($me['fullname'] ?? 'A', 0, 1))) ?></div>

@@ -1,6 +1,6 @@
 <div class="auth-wrapper">
     <div class="auth-card" style="text-align:center;">
-        <h2>🔐 Xác Thực Gmail</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">lock</span> Xác Thực Gmail</h2>
         <p class="auth-sub">
             Mã xác nhận 6 chữ số đã được gửi tới Gmail<br>
             <strong><?= htmlspecialchars($pendingEmail ?? '') ?></strong>

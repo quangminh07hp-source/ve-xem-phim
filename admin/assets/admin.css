@@ -28,6 +28,18 @@ body {
 a { color: var(--primary-dark); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h2, h3 { margin: 0 0 12px; }
+.material-symbols-outlined.mi {
+    font-size: 1.18em;
+    line-height: 1;
+    vertical-align: -0.18em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+.material-symbols-outlined.mi.mi-fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
 
 /* ===== Layout ===== */
 .admin-shell { display: flex; min-height: 100vh; }

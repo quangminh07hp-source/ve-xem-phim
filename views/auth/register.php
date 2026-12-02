@@ -1,6 +1,6 @@
 <div class="auth-wrapper">
     <div class="auth-card">
-        <h2>📝 Đăng Ký Tài Khoản</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">edit_note</span> Đăng Ký Tài Khoản</h2>
         <p class="auth-sub">Tạo tài khoản mới để đặt vé xem phim nhanh chóng</p>
 
         <?php if (!empty($error)): ?>

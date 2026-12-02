@@ -46,7 +46,7 @@
 
 <?php if (!empty($sentSuccess)): ?>
 <div class="feedback-toast" id="feedbackToast" role="status" aria-live="polite">
-    <span class="feedback-toast-icon">✓</span>
+    <span class="feedback-toast-icon"><span class="material-symbols-outlined mi" aria-hidden="true">check</span></span>
     <div class="feedback-toast-body">
         <strong>Xác nhận góp ý</strong>
         <span>Cảm ơn bạn đã gửi góp ý cho MOFLIX.</span>

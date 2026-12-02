@@ -19,15 +19,8 @@ $ticketRate = (float)($loyalty['ticket_rate'] ?? 0.05);
     <!-- Cột trái: Chọn Combo Bắp Nước & Thức Ăn -->
     <div class="seat-map-panel">
         <div class="seat-concession-head" style="margin-bottom: 18px;">
-            <h2 style="margin:0;">🍿 Chọn Combo Bắp Nước &amp; Thức Ăn</h2>
-            <span class="seat-concession-badge">Giảm 10% thành viên</span>
+            <h2 style="margin:0;"><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span> Chọn Combo Bắp Nước &amp; Thức Ăn</h2>
         </div>
-
-        <?php if (!empty($isWednesdayFreeFood)): ?>
-            <div style="background:#ecfdf5;border:1px solid #86efac;color:#166534;border-radius:8px;padding:10px 14px;font-size:0.9rem;margin-bottom:16px;">
-                🎉 <strong>Ưu đãi Thứ 4 (≥ 3 vé):</strong> Miễn phí <strong>0đ</strong> cho <strong>01 phần Bắp Nước / Đồ ăn</strong> đầu tiên bạn chọn!
-            </div>
-        <?php endif; ?>
 
         <form action="index.php?action=checkout" method="POST" id="foodForm">
             <input type="hidden" name="showtime_id" value="<?= (int)$showtime['id'] ?>">
@@ -69,29 +62,19 @@ $ticketRate = (float)($loyalty['ticket_rate'] ?? 0.05);
             </div>
 
             <div class="summary-details">
-                <p><strong>🏢 Rạp:</strong> <?= htmlspecialchars($showtime['cinema_name']) ?></p>
-                <p><strong>🚪 Phòng chiếu:</strong> <?= htmlspecialchars($showtime['room_name']) ?></p>
-                <p><strong>📅 Suất chiếu:</strong> <?= substr($showtime['show_time'], 0, 5) ?> - <?= date('d/m/Y', strtotime($showtime['show_date'])) ?></p>
-                <p><strong>💺 Ghế đã chọn:</strong> <span class="highlight-text"><?= htmlspecialchars(implode(', ', $selectedSeatsList)) ?></span></p>
-                <p><strong>🎟️ Tiền vé:</strong> <strong><?= number_format($seatAfterPromo, 0, ',', '.') ?>đ</strong></p>
-                <?php if ($seatGroupDiscount > 0): ?>
-                    <p style="color:#15803d;font-size:0.86rem;"><strong>🏷️ Ưu đãi nhóm (49.000đ/vé):</strong> -<?= number_format($seatGroupDiscount, 0, ',', '.') ?>đ</p>
-                <?php endif; ?>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">apartment</span> Rạp:</strong> <?= htmlspecialchars($showtime['cinema_name']) ?></p>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">meeting_room</span> Phòng chiếu:</strong> <?= htmlspecialchars($showtime['room_name']) ?></p>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">calendar_month</span> Suất chiếu:</strong> <?= substr($showtime['show_time'], 0, 5) ?> - <?= date('d/m/Y', strtotime($showtime['show_date'])) ?></p>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">event_seat</span> Ghế đã chọn:</strong> <span class="highlight-text"><?= htmlspecialchars(implode(', ', $selectedSeatsList)) ?></span></p>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">confirmation_number</span> Tiền vé:</strong> <strong><?= number_format($seatAfterPromo, 0, ',', '.') ?>đ</strong></p>
 
                 <p id="foodSummaryLine" style="display:none;font-size:0.88rem;color:#334155;">
-                    <strong>🍿 Thức ăn &amp; Nước:</strong> <span id="foodSummaryText"></span>
+                    <strong><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span> Thức ăn &amp; Nước:</strong> <span id="foodSummaryText"></span>
                     <span id="foodSummaryPrice" style="display:block;color:#15803d;font-weight:600;margin-top:2px;"></span>
                 </p>
 
-                <?php if ($useMPoints && $userPoints >= 1000): ?>
-                    <p style="color:#ea580c;font-size:0.86rem;"><strong>⭐ Dùng M-Point:</strong> <span id="foodPointsPreview">-0đ</span></p>
-                <?php endif; ?>
-
                 <hr>
-                <p class="total-line"><strong>💰 Tổng cộng:</strong> <span id="foodGrandTotal" class="price-big"><?= number_format($seatAfterPromo, 0, ',', '.') ?>đ</span></p>
-                <p id="foodEarnedLine" style="font-size:0.8rem;color:#64748b;margin-top:-6px;">
-                    + Tích lũy dự kiến: <strong id="foodEarnedText" style="color:#ea580c;">0 M-Point</strong>
-                </p>
+                <p class="total-line"><strong><span class='material-symbols-outlined mi' aria-hidden='true'>payments</span> Tổng cộng:</strong> <span id="foodGrandTotal" class="price-big"><?= number_format($seatAfterPromo, 0, ',', '.') ?>đ</span></p>
             </div>
 
             <button type="submit" form="foodForm" class="btn btn-primary btn-block">
@@ -123,51 +106,24 @@ $ticketRate = (float)($loyalty['ticket_rate'] ?? 0.05);
     function recalc() {
         let rawFood = 0;
         let labels = [];
-        let firstFreePrice = 0;
         Object.keys(foodCart).forEach(k => {
             const it = foodCart[k];
             if (it.qty > 0) {
-                if (isWednesdayFreeFood && firstFreePrice === 0) {
-                    firstFreePrice = it.price;
-                }
                 rawFood += it.price * it.qty;
                 labels.push(it.name + ' ×' + it.qty);
             }
         });
-        const remainingRaw = Math.max(0, rawFood - firstFreePrice);
-        const memberDiscount = remainingRaw > 0 ? Math.round(remainingRaw * 0.10) : 0;
-        const discount = firstFreePrice + memberDiscount;
-        const foodFinal = Math.max(0, rawFood - discount);
 
         if (foodSummaryLine) {
             foodSummaryLine.style.display = labels.length > 0 ? 'block' : 'none';
             if (foodSummaryText) foodSummaryText.textContent = labels.join(', ');
             if (foodSummaryPrice) {
-                if (firstFreePrice > 0 && foodFinal === 0) {
-                    foodSummaryPrice.textContent = '0đ (Miễn phí Thứ 4)';
-                } else if (firstFreePrice > 0) {
-                    foodSummaryPrice.textContent = foodFinal.toLocaleString('vi-VN') + 'đ (Thứ 4 miễn phí 1 phần: -' + discount.toLocaleString('vi-VN') + 'đ)';
-                } else {
-                    foodSummaryPrice.textContent = foodFinal.toLocaleString('vi-VN') + 'đ (đã giảm 10%: -' + discount.toLocaleString('vi-VN') + 'đ)';
-                }
+                foodSummaryPrice.textContent = rawFood.toLocaleString('vi-VN') + 'đ';
             }
         }
 
-        const afterPromo = seatAfterPromo + foodFinal;
-        let ptsUsed = 0;
-        if (useMPoints && availablePoints >= 1000 && afterPromo >= 1000) {
-            ptsUsed = Math.floor(Math.min(availablePoints, afterPromo) / 1000) * 1000;
-        }
-        if (foodPointsPreview) {
-            foodPointsPreview.textContent = '-' + ptsUsed.toLocaleString('vi-VN') + 'đ';
-        }
-
-        const finalTotal = Math.max(0, afterPromo - ptsUsed);
+        const finalTotal = seatAfterPromo + rawFood;
         if (foodGrandTotal) foodGrandTotal.textContent = finalTotal.toLocaleString('vi-VN') + 'đ';
-        if (foodEarnedText) {
-            const earned = Math.round(Math.min(finalTotal, 2000000) * ticketPointRate);
-            foodEarnedText.textContent = earned.toLocaleString('vi-VN') + ' M-Point';
-        }
     }
 
     document.querySelectorAll('.seat-concession-card').forEach(card => {

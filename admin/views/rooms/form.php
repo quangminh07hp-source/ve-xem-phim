@@ -106,10 +106,11 @@
         });
     });
 
-    function defaultType(rIdx, rows) {
-        if (rIdx === 0) return 'triple';
-        if (rows >= 4 && rIdx === 1) return 'couple';
-        if ((rows >= 5 && rIdx === 2) || (rows === 3 && rIdx === 1)) return 'vip';
+    function defaultType(rIdx, rows, cols) {
+        if (rIdx === rows - 1) return 'triple';
+        if (rows >= 4 && rIdx === rows - 2) return 'couple';
+        const normalRows = (rows * cols >= 96 || rows >= 8) ? 3 : 2;
+        if ((rows >= 5 && rIdx >= normalRows && rIdx < rows - 2) || (rows >= 3 && rows <= 4 && rIdx === 1)) return 'vip';
         return 'normal';
     }
 
@@ -127,7 +128,7 @@
             rowEl.style.justifyContent = 'center';
             rowEl.innerHTML = '<span class="row-lbl">' + rowLetter + '</span>';
 
-            const defRowType = defaultType(r, rows);
+            const defRowType = defaultType(r, rows, cols);
             if (defRowType === 'triple' && cols >= 3) {
                 for (let c = 1; c + 2 <= cols; c += 3) {
                     const code = rowLetter + c + '-' + rowLetter + (c + 1) + '-' + rowLetter + (c + 2);

@@ -47,10 +47,10 @@
                                         class="review-like-btn <?= $isLiked ? 'is-liked' : '' ?>"
                                         data-review-id="<?= $rid ?>"
                                         <?= !empty($isAdminViewer) ? 'disabled data-readonly="1" title="Chỉ xem (tài khoản quản trị không được ấn thích)"' : '' ?>>
-                                    👍 Thích <span class="like-count" <?= $likeCount > 0 ? '' : 'style="display:none;"' ?>><?= $likeCount > 0 ? $likeCount : '' ?></span>
+                                    <span class="material-symbols-outlined mi" aria-hidden="true">thumb_up</span> Thích <span class="like-count" <?= $likeCount > 0 ? '' : 'style="display:none;"' ?>><?= $likeCount > 0 ? $likeCount : '' ?></span>
                                 </button>
-                                <span class="review-views">👁 <?= number_format($r['views'], 0, ',', '.') ?></span>
-                                <span class="review-views" style="color: #f59e0b; font-weight: 600;">★ <?= htmlspecialchars($r['rating']) ?></span>
+                                <span class="review-views"><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span> <?= number_format($r['views'], 0, ',', '.') ?></span>
+                                <span class="review-views" style="color: #f59e0b; font-weight: 600;"><span class="material-symbols-outlined mi mi-fill" aria-hidden="true">star</span> <?= htmlspecialchars($r['rating']) ?></span>
                             </div>
                             <p class="review-excerpt"><?= htmlspecialchars($r['excerpt']) ?></p>
                         </div>

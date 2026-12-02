@@ -8,7 +8,6 @@ class BookingController {
         $this->bookingModel = new BookingModel();
     }
 
-    // Kiểm tra đăng nhập trước khi đặt vé
     private function requireLogin() {
         if (!isset($_SESSION['user'])) {
             $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'];
@@ -17,80 +16,81 @@ class BookingController {
         }
     }
 
-    // 1. Lựa chọn vị trí ghế
-    public function selectSeats() {
-        $this->requireLogin();
-
-        if (!empty($_SESSION['pending_booking']['booking_id'])) {
-            $this->bookingModel->deletePendingBooking((int)$_SESSION['pending_booking']['booking_id']);
-            unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
-        }
-
-        $showtimeId = isset($_GET['showtime_id']) ? (int)$_GET['showtime_id'] : 0;
-        $showtime = $this->movieModel->getShowtimeDetail($showtimeId);
-        if (!$showtime) {
-            header("Location: index.php");
-            exit;
-        }
-
-        $bookedSeats = $this->bookingModel->getBookedSeats($showtimeId);
+    private function render($viewFile, array $data = []) {
+        extract($data);
         $genres = $this->movieModel->getGenres();
-        $seatConfig = $this->buildSeatConfig($showtime);
-        $loyalty = $this->bookingModel->getUserLoyaltySummary((int)$_SESSION['user']['id']);
-        $isAmazingDay = ((int)date('w', strtotime($showtime['show_date'])) === 2);
-        $isQuickFlow = (($_GET['flow'] ?? '') === 'quick');
-
         require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/seats.php';
+        require __DIR__ . '/../views/booking/' . $viewFile;
         require __DIR__ . '/../views/layout/footer.php';
     }
 
-    /** Tính cấu hình hàng, cột và loại ghế theo phòng chiếu */
-    private function buildSeatConfig(array $showtime) {
+    private function jsonReply(array $payload, int $httpCode = 200) {
+        if ($httpCode !== 200) http_response_code($httpCode);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($payload);
+        exit;
+    }
+
+    // 1. Trang chọn ghế ngồi trong phòng chiếu
+    public function selectSeats() {
+        $this->requireLogin();
+        $showtimeId = (int)($_GET['showtime_id'] ?? 0);
+        $showtime   = $this->movieModel->getShowtimeDetail($showtimeId);
+        if (!$showtime) { header("Location: index.php"); exit; }
+
+        $this->render('seats.php', [
+            'showtime'     => $showtime,
+            'bookedSeats'  => $this->bookingModel->getBookedSeats($showtimeId),
+            'seatConfig'   => $this->buildSeatConfig($showtime),
+            'loyalty'      => $this->bookingModel->getUserLoyaltySummary((int)$_SESSION['user']['id']),
+            'isAmazingDay' => ((int)date('w', strtotime($showtime['show_date'])) === 2),
+            'isQuickFlow'  => (($_GET['flow'] ?? '') === 'quick'),
+        ]);
+    }
+
+    // Tính cấu hình hàng, cột và phân bổ loại ghế (Ghế thường A,B -> Ghế VIP C -> Ghế đôi D -> Ghế ba E)
+    private function buildSeatConfig(array $showtime): array {
         $rowsCount = max(1, min(20, (int)($showtime['rows_count'] ?? 5)));
         $colsCount = max(1, min(24, (int)($showtime['cols_count'] ?? 8)));
-        $rows = [];
-        for ($i = 0; $i < $rowsCount; $i++) {
-            $rows[] = chr(ord('A') + $i);
-        }
+        $rows = array_map(fn($i) => chr(ord('A') + $i), range(0, $rowsCount - 1));
         $cols = range(1, $colsCount);
 
-        $layout = [];
-        if (!empty($showtime['seat_layout'])) {
-            $decoded = json_decode($showtime['seat_layout'], true);
-            if (is_array($decoded)) {
-                $layout = $decoded;
+        $layout = !empty($showtime['seat_layout']) ? (json_decode($showtime['seat_layout'], true) ?: []) : [];
+        if (isset($layout['A1-A2-A3'])) {
+            $layout = []; // Bỏ sơ đồ cũ nếu phòng từng lưu ghế ba ở hàng A
+        }
+
+        $tripleRowIdx = $rowsCount - 1;
+        $coupleRowIdx = ($rowsCount >= 4) ? ($rowsCount - 2) : -1;
+        $capacity     = (int)($showtime['capacity'] ?? ($rowsCount * $colsCount));
+        $normalRows   = ($capacity >= 96 || $rowsCount >= 8) ? 3 : 2; // Phòng 96 ghế (8x12): A, B, C là ghế thường
+        $defaultVipRows = [];
+        foreach ($rows as $rIdx => $rowLetter) {
+            if (($rowsCount >= 5 && $rIdx >= $normalRows && $rIdx < $coupleRowIdx) || ($rowsCount >= 3 && $rowsCount <= 4 && $rIdx === 1)) {
+                $defaultVipRows[] = $rowLetter;
             }
         }
 
-        // Phân bổ từ gần màn hình ra xa: Ghế ba (hàng đầu) -> Ghế đôi -> Ghế VIP -> Ghế thường (hàng xa nhất)
-        $rowGroups = [];
+        $rowGroups   = [];
         $seatTypeMap = [];
-
-        $tripleRowIdx = 0;
-        $coupleRowIdx = ($rowsCount >= 4) ? 1 : -1;
-        $vipIdx = ($rowsCount >= 5) ? 2 : (($rowsCount >= 3) ? 1 : -1);
-        $defaultVipRows = ($vipIdx >= 0 && $vipIdx > $coupleRowIdx) ? [$rows[$vipIdx]] : [];
-
         foreach ($rows as $rIdx => $rowLetter) {
             $items = [];
             if ($rIdx === $tripleRowIdx && $colsCount >= 3) {
                 $rowType = 'triple';
                 for ($c = 1; $c + 2 <= $colsCount; $c += 3) {
-                    $code = $rowLetter . $c . '-' . $rowLetter . ($c + 1) . '-' . $rowLetter . ($c + 2);
+                    $code = "{$rowLetter}{$c}-{$rowLetter}" . ($c + 1) . "-{$rowLetter}" . ($c + 2);
                     $items[] = ['code' => $code, 'type' => 'triple'];
                     $seatTypeMap[$code] = 'triple';
                 }
             } elseif ($rIdx === $coupleRowIdx && $colsCount >= 2) {
                 $rowType = 'couple';
                 for ($c = 1; $c + 1 <= $colsCount; $c += 2) {
-                    $code = $rowLetter . $c . '-' . $rowLetter . ($c + 1);
+                    $code = "{$rowLetter}{$c}-{$rowLetter}" . ($c + 1);
                     $items[] = ['code' => $code, 'type' => 'couple'];
                     $seatTypeMap[$code] = 'couple';
                 }
             } else {
-                $isVipRow = in_array($rowLetter, $defaultVipRows, true);
-                $rowType = $isVipRow ? 'vip' : 'normal';
+                $rowType = in_array($rowLetter, $defaultVipRows, true) ? 'vip' : 'normal';
                 foreach ($cols as $col) {
                     $code = $rowLetter . $col;
                     $t = $layout[$code] ?? $rowType;
@@ -98,396 +98,244 @@ class BookingController {
                     $seatTypeMap[$code] = $t;
                 }
             }
-            $rowGroups[] = [
-                'row' => $rowLetter,
-                'row_type' => $rowType,
-                'items' => $items,
-            ];
+            $rowGroups[] = ['row' => $rowLetter, 'row_type' => $rowType, 'items' => $items];
         }
 
         return [
-            'rows' => $rows,
-            'cols' => $cols,
-            'rows_count' => $rowsCount,
-            'cols_count' => $colsCount,
-            'layout' => $layout,
-            'row_groups' => $rowGroups,
-            'seat_type_map' => $seatTypeMap,
+            'rows'             => $rows,
+            'cols'             => $cols,
+            'rows_count'       => $rowsCount,
+            'cols_count'       => $colsCount,
+            'layout'           => $layout,
+            'row_groups'       => $rowGroups,
+            'seat_type_map'    => $seatTypeMap,
             'default_vip_rows' => $defaultVipRows,
-            'capacity' => (int)($showtime['capacity'] ?? ($rowsCount * $colsCount)),
+            'capacity'         => (int)($showtime['capacity'] ?? ($rowsCount * $colsCount)),
         ];
     }
 
-    // 1.5. Bước chọn thức ăn & bắp nước (sau chọn ghế, trước thanh toán)
+    // Kiểm tra danh sách ghế khách chọn và tính tổng tiền ghế
+    private function validateAndPriceSeats(int $showtimeId, $rawSeats): array {
+        if (empty($rawSeats) || !is_array($rawSeats)) {
+            header("Location: index.php?action=seats&showtime_id={$showtimeId}&error=empty");
+            exit;
+        }
+        $selectedSeats = array_values(array_unique(array_map(fn($s) => trim((string)$s), $rawSeats)));
+        $showtime = $this->movieModel->getShowtimeDetail($showtimeId);
+        if (!$showtime) { header("Location: index.php"); exit; }
+
+        $seatConfig  = $this->buildSeatConfig($showtime);
+        $seatTypeMap = $seatConfig['seat_type_map'];
+        $bookedSeats = $this->bookingModel->getBookedSeats($showtimeId);
+
+        foreach ($selectedSeats as $seat) {
+            if ($seat === '' || !isset($seatTypeMap[$seat])) {
+                header("Location: index.php?action=seats&showtime_id={$showtimeId}&error=empty");
+                exit;
+            }
+            if (in_array($seat, $bookedSeats, true)) {
+                header("Location: index.php?action=seats&showtime_id={$showtimeId}&error=taken");
+                exit;
+            }
+        }
+
+        $basePrice = (int)$showtime['price'];
+        $rawTotal = 0;
+        $totalSeatCount = 0;
+        foreach ($selectedSeats as $seat) {
+            $totalSeatCount += count(array_filter(explode('-', $seat)));
+            $type = $seatTypeMap[$seat];
+            if ($type === 'triple') {
+                $rawTotal += 150000;
+            } else {
+                $extra = ($type === 'vip') ? 15000 : (($type === 'couple') ? 30000 : 0);
+                $rawTotal += $basePrice + $extra;
+            }
+        }
+
+        return [$showtime, $selectedSeats, $totalSeatCount, $rawTotal];
+    }
+
+    // 2. Bước chọn thức ăn & combo bắp nước kèm vé
     public function food() {
         $this->requireLogin();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $showtimeId = (int)($_POST['showtime_id'] ?? 0);
-            $selectedSeats = $_POST['seats'] ?? [];
-            if (empty($selectedSeats) || !is_array($selectedSeats)) {
-                header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=empty");
-                exit;
-            }
-            $selectedSeats = array_values(array_unique(array_map(function ($s) {
-                return trim((string)$s);
-            }, $selectedSeats)));
-
-            $showtime = $this->movieModel->getShowtimeDetail($showtimeId);
-            if (!$showtime) {
-                header("Location: index.php");
-                exit;
-            }
-
-            $seatConfig = $this->buildSeatConfig($showtime);
-            $seatTypeMap = $seatConfig['seat_type_map'];
-
-            // Chặn gửi mã ghế giả / không tồn tại trong sơ đồ phòng chiếu
-            foreach ($selectedSeats as $seat) {
-                if ($seat === '' || !isset($seatTypeMap[$seat])) {
-                    header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=empty");
-                    exit;
-                }
-            }
-
-            $bookedSeats = $this->bookingModel->getBookedSeats($showtimeId);
-            foreach ($selectedSeats as $seat) {
-                if (in_array($seat, $bookedSeats)) {
-                    header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=taken");
-                    exit;
-                }
-            }
-
-            $isAmazingDay = ((int)date('w', strtotime($showtime['show_date'])) === 2);
-            $effectiveBasePrice = $isAmazingDay ? 65000 : (int)$showtime['price'];
-
-            $rawTotal = 0;
-            $totalSeatCount = 0;
-            foreach ($selectedSeats as $seat) {
-                $totalSeatCount += count(array_filter(explode('-', (string)$seat)));
-                $type = $seatTypeMap[$seat];
-                $extra = ($type === 'vip') ? 15000 : (($type === 'couple') ? 30000 : (($type === 'triple') ? 50000 : 0));
-                $rawTotal += $effectiveBasePrice + $extra;
-            }
-
-            $seatGroupDiscount = 0;
-            if ($totalSeatCount >= 3) {
-                $seatAfterPromo = $totalSeatCount * 49000;
-                $seatGroupDiscount = max(0, $rawTotal - $seatAfterPromo);
-            } else {
-                $seatAfterPromo = $rawTotal;
-            }
+            [, $selectedSeats, $totalSeatCount, $rawTotal] = $this->validateAndPriceSeats($showtimeId, $_POST['seats'] ?? []);
 
             $_SESSION['booking_draft'] = [
-                'showtime_id' => $showtimeId,
-                'seats' => array_values($selectedSeats),
-                'total_seat_count' => $totalSeatCount,
-                'use_m_points' => !empty($_POST['use_m_points']),
-                'seat_after_promo' => $seatAfterPromo,
-                'seat_group_discount' => $seatGroupDiscount,
+                'showtime_id'         => $showtimeId,
+                'seats'               => $selectedSeats,
+                'total_seat_count'    => $totalSeatCount,
+                'use_m_points'        => false,
+                'seat_after_promo'    => $rawTotal,
+                'seat_group_discount' => 0,
             ];
             header("Location: index.php?action=food");
             exit;
         }
 
         $draft = $_SESSION['booking_draft'] ?? null;
-        if (empty($draft['showtime_id']) || empty($draft['seats'])) {
-            header("Location: index.php");
-            exit;
-        }
+        if (empty($draft['showtime_id']) || empty($draft['seats'])) { header("Location: index.php"); exit; }
         $showtime = $this->movieModel->getShowtimeDetail((int)$draft['showtime_id']);
-        if (!$showtime) {
-            unset($_SESSION['booking_draft']);
-            header("Location: index.php");
-            exit;
-        }
+        if (!$showtime) { unset($_SESSION['booking_draft']); header("Location: index.php"); exit; }
 
-        $genres = $this->movieModel->getGenres();
-        $loyalty = $this->bookingModel->getUserLoyaltySummary((int)$_SESSION['user']['id']);
-        $concessionItems = BookingModel::getConcessionItems();
-        $totalSeatCount = (int)($draft['total_seat_count'] ?? 0);
-        if ($totalSeatCount === 0) {
-            foreach (($draft['seats'] ?? []) as $s) {
-                $totalSeatCount += count(array_filter(explode('-', (string)$s)));
-            }
-        }
-        $isWednesdayFreeFood = ((int)date('w', strtotime($showtime['show_date'])) === 3 && $totalSeatCount >= 3);
-
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/food.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $this->render('food.php', [
+            'draft'               => $draft,
+            'showtime'            => $showtime,
+            'loyalty'             => $this->bookingModel->getUserLoyaltySummary((int)$_SESSION['user']['id']),
+            'concessionItems'     => BookingModel::getConcessionItems(),
+            'totalSeatCount'      => (int)($draft['total_seat_count'] ?? count($draft['seats'])),
+            'isWednesdayFreeFood' => false,
+        ]);
     }
 
-    // 2. Trang Thanh toán online (Chuyển từ bước chọn thức ăn sang hoặc vào lại/tải lại)
+    // Tính tổng tiền Combo Bắp Nước từ mảng $_POST['combos']
+    private function parsePostedCombos($postedCombos): array {
+        $catalog = [];
+        foreach (BookingModel::getConcessionItems() as $ci) $catalog[$ci['id']] = $ci;
+
+        $total = 0;
+        $labels = [];
+        if (is_array($postedCombos)) {
+            foreach ($postedCombos as $cId => $qtyRaw) {
+                $qty = max(0, min(20, (int)$qtyRaw));
+                if ($qty > 0 && isset($catalog[$cId])) {
+                    $total += $catalog[$cId]['price'] * $qty;
+                    $labels[] = $catalog[$cId]['name'] . ' ×' . $qty;
+                }
+            }
+        }
+        return [$total, implode(', ', $labels)];
+    }
+
+    // 3. Trang Thanh toán VietQR cho vé xem phim
     public function checkout() {
         $this->requireLogin();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $showtimeId = (int)($_POST['showtime_id'] ?? 0);
-            $selectedSeats = $_POST['seats'] ?? [];
+            [, $selectedSeats, , $seatTotal] = $this->validateAndPriceSeats($showtimeId, $_POST['seats'] ?? []);
+            [$comboTotal, $combosText] = $this->parsePostedCombos($_POST['combos'] ?? []);
 
-            if (empty($selectedSeats) || !is_array($selectedSeats)) {
-                header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=empty");
-                exit;
-            }
-            $selectedSeats = array_values(array_unique(array_map(function ($s) {
-                return trim((string)$s);
-            }, $selectedSeats)));
+            $totalPrice   = max(0, $seatTotal + $comboTotal);
+            $promoNoteStr = $combosText !== '' ? ('Thức ăn: ' . $combosText) : null;
+            $seatsString  = implode(', ', $selectedSeats);
+            $generated    = $this->generateTransferContent();
 
-            $showtime = $this->movieModel->getShowtimeDetail($showtimeId);
-            if (!$showtime) {
-                header("Location: index.php");
-                exit;
-            }
-
-            // Tính tổng tiền theo cấu hình phòng, loại ghế & khuyến mãi tự động (Amazing Day Thứ 3, Nhóm >= 3 vé, M-Point)
-            $seatConfig = $this->buildSeatConfig($showtime);
-            $seatTypeMap = $seatConfig['seat_type_map'];
-
-            // Chặn gửi mã ghế giả / không tồn tại trong sơ đồ phòng chiếu
-            foreach ($selectedSeats as $seat) {
-                if ($seat === '' || !isset($seatTypeMap[$seat])) {
-                    header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=empty");
-                    exit;
-                }
-            }
-
-            // Kiểm tra lại xem ghế có vừa bị người khác đặt không
-            $bookedSeats = $this->bookingModel->getBookedSeats($showtimeId);
-            foreach ($selectedSeats as $seat) {
-                if (in_array($seat, $bookedSeats)) {
-                    header("Location: index.php?action=seats&showtime_id=" . $showtimeId . "&error=taken");
-                    exit;
-                }
-            }
-
-            $isAmazingDay = ((int)date('w', strtotime($showtime['show_date'])) === 2);
-            $effectiveBasePrice = $isAmazingDay ? 65000 : (int)$showtime['price'];
-
-            $rawTotal = 0;
-            $totalSeatCount = 0;
-            foreach ($selectedSeats as $seat) {
-                $totalSeatCount += count(array_filter(explode('-', (string)$seat)));
-                $type = $seatTypeMap[$seat];
-                $extra = 0;
-                if ($type === 'vip') {
-                    $extra = 15000;
-                } elseif ($type === 'couple') {
-                    $extra = 30000;
-                } elseif ($type === 'triple') {
-                    $extra = 50000;
-                }
-                $rawTotal += $effectiveBasePrice + $extra;
-            }
-
-            $promoNotes = [];
-            $discountAmount = 0;
-            if ($isAmazingDay) {
-                $promoNotes[] = 'Amazing Day Thứ 3 (Đồng giá 65.000đ/vé 2D)';
-            }
-            if ($totalSeatCount >= 3) {
-                $groupTotal = $totalSeatCount * 49000;
-                $groupDiscount = max(0, $rawTotal - $groupTotal);
-                $discountAmount += $groupDiscount;
-                $promoNotes[] = 'Ưu đãi nhóm ≥ 3 ghế (49.000đ/vé: -' . number_format($groupDiscount, 0, ',', '.') . 'đ)';
-                $seatAfterPromo = $groupTotal;
-            } else {
-                $seatAfterPromo = max(0, $rawTotal - $discountAmount);
-            }
-
-            // Tính tiền Combo Bắp Nước & Thức Ăn (Thứ 4 + >= 3 ghế: miễn phí 01 phần đầu tiên; phần còn lại giảm 10% thành viên)
-            $postedCombos = $_POST['combos'] ?? [];
-            $comboCatalog = [];
-            foreach (BookingModel::getConcessionItems() as $ci) {
-                $comboCatalog[$ci['id']] = $ci;
-            }
-            $comboRawTotal = 0;
-            $selectedComboLabels = [];
-            $firstFreePrice = 0;
-            $isWednesdayFreeFood = ((int)date('w', strtotime($showtime['show_date'])) === 3 && $totalSeatCount >= 3);
-            if (is_array($postedCombos)) {
-                foreach ($postedCombos as $cId => $qtyRaw) {
-                    $qty = max(0, min(20, (int)$qtyRaw));
-                    if ($qty > 0 && isset($comboCatalog[$cId])) {
-                        if ($isWednesdayFreeFood && $firstFreePrice === 0) {
-                            $firstFreePrice = (int)$comboCatalog[$cId]['price'];
-                        }
-                        $comboRawTotal += $comboCatalog[$cId]['price'] * $qty;
-                        $selectedComboLabels[] = $comboCatalog[$cId]['name'] . ' ×' . $qty;
-                    }
-                }
-            }
-            $remainingFoodRaw = max(0, $comboRawTotal - $firstFreePrice);
-            $comboMemberDiscount = $remainingFoodRaw > 0 ? (int)round($remainingFoodRaw * 0.10) : 0;
-            $comboDiscount = $firstFreePrice + $comboMemberDiscount;
-            $comboFinalTotal = max(0, $comboRawTotal - $comboDiscount);
-            $discountAmount += $comboDiscount;
-            $combosText = implode(', ', $selectedComboLabels);
-            if ($combosText !== '') {
-                if ($firstFreePrice > 0) {
-                    $promoNotes[] = 'Thức ăn: ' . $combosText . ' (Thứ 4 miễn phí 1 phần: -' . number_format($comboDiscount, 0, ',', '.') . 'đ)';
-                } else {
-                    $promoNotes[] = 'Thức ăn: ' . $combosText . ' (Giảm 10% thành viên: -' . number_format($comboDiscount, 0, ',', '.') . 'đ)';
-                }
-            }
-
-            $afterPromoTotal = $seatAfterPromo + $comboFinalTotal;
-
-            // Kiểm tra sử dụng điểm M-Point (tối thiểu 1.000 M-Point = 1.000 VNĐ)
-            $loyalty = $this->bookingModel->getUserLoyaltySummary((int)$_SESSION['user']['id']);
-            $usePointsFlag = !empty($_POST['use_m_points']);
-            $pointsUsed = 0;
-            if ($usePointsFlag && $loyalty['m_points'] >= 1000 && $afterPromoTotal >= 1000) {
-                $maxUsable = min($loyalty['m_points'], $afterPromoTotal);
-                $pointsUsed = (int)(floor($maxUsable / 1000) * 1000);
-                if ($pointsUsed >= 1000) {
-                    $promoNotes[] = 'Dùng ' . number_format($pointsUsed, 0, ',', '.') . ' M-Point';
-                } else {
-                    $pointsUsed = 0;
-                }
-            }
-
-            $totalPrice = max(0, $afterPromoTotal - $pointsUsed);
-            $promoNoteStr = !empty($promoNotes) ? implode(' | ', $promoNotes) : null;
-
-            $seatsString = implode(', ', $selectedSeats);
-            $generated = $this->generateTransferContent();
-
-            // Tạo ngay đơn "Chờ thanh toán" để hiện ở lịch sử vé & trang admin
             $bookingId = $this->bookingModel->createPendingBooking(
                 $_SESSION['user']['id'],
                 $showtimeId,
                 $seatsString,
                 $totalPrice,
-                $totalPrice === 0 ? 'Điểm tích lũy M-Point' : 'VietQR (Chuyển khoản ngân hàng 24/7)',
+                'VietQR (Chuyển khoản ngân hàng 24/7)',
                 $generated['transfer_content'],
-                $pointsUsed,
-                $discountAmount,
+                0,
+                0,
                 $promoNoteStr
             );
 
-            // Nếu thanh toán 100% bằng M-Point -> xác nhận thành công ngay
-            if ($totalPrice === 0) {
-                $this->bookingModel->markPaid($bookingId, 'Thanh toán hoàn toàn bằng điểm tích lũy M-Point.');
-                header("Location: index.php?action=success&id=" . $bookingId);
-                exit;
-            }
-
             $_SESSION['pending_booking'] = [
-                'booking_id' => $bookingId,
-                'showtime_id' => $showtimeId,
-                'seats' => $seatsString,
-                'seat_count' => count($selectedSeats),
-                'from_quick' => !empty($_POST['from_quick']),
-                'combos_text' => $combosText,
-                'combo_total' => $comboFinalTotal,
-                'total_price' => $totalPrice,
-                'points_used' => $pointsUsed,
-                'discount_amount' => $discountAmount,
-                'promo_note' => $promoNoteStr,
+                'booking_id'       => $bookingId,
+                'showtime_id'      => $showtimeId,
+                'seats'            => $seatsString,
+                'seat_count'       => count($selectedSeats),
+                'from_quick'       => !empty($_POST['from_quick']),
+                'combos_text'      => $combosText,
+                'combo_total'      => $comboTotal,
+                'total_price'      => $totalPrice,
+                'points_used'      => 0,
+                'discount_amount'  => 0,
+                'promo_note'       => $promoNoteStr,
                 'transfer_content' => $generated['transfer_content'],
-                'qr_suffix' => $generated['qr_suffix'],
-                'expires_at' => time() + 120
+                'qr_suffix'        => $generated['qr_suffix'],
+                'expires_at'       => time() + 120,
             ];
             unset($_SESSION['booking_draft']);
-
-            // Chuyển sang GET để tải lại trang không tạo trùng đơn
             header("Location: index.php?action=checkout");
             exit;
         }
 
-        // Trường hợp người dùng tải lại trang hoặc thoát ra vào lại checkout
-        if (empty($_SESSION['pending_booking']['booking_id'])) {
-            header("Location: index.php");
-            exit;
-        }
-        $showtimeId = (int)$_SESSION['pending_booking']['showtime_id'];
-        $showtime = $this->movieModel->getShowtimeDetail($showtimeId);
-        if (!$showtime) {
-            unset($_SESSION['pending_booking']);
-            header("Location: index.php");
+        // Bấm "Thanh toán tiếp" từ trang chi tiết vé đang Chờ thanh toán
+        if (!empty($_GET['resume_id'])) {
+            $resumeId  = (int)$_GET['resume_id'];
+            $resumeRow = $this->bookingModel->getBookingById($resumeId, (int)$_SESSION['user']['id']);
+            if (!$resumeRow || $resumeRow['status'] !== 'pending') { header("Location: index.php?action=history"); exit; }
+
+            $expiresAt = strtotime($resumeRow['created_at']) + 120;
+            if (time() >= $expiresAt) {
+                $this->bookingModel->markUnpaid($resumeId, 'Hết 2 phút giữ mã, khách hàng chưa thanh toán.');
+                header("Location: index.php?action=history");
+                exit;
+            }
+            $seatItems = array_filter(array_map('trim', explode(',', (string)$resumeRow['seats'])));
+            $_SESSION['pending_booking'] = [
+                'booking_id'       => $resumeId,
+                'showtime_id'      => (int)$resumeRow['showtime_id'],
+                'seats'            => (string)$resumeRow['seats'],
+                'seat_count'       => count($seatItems),
+                'from_quick'       => false,
+                'combos_text'      => '',
+                'combo_total'      => 0,
+                'total_price'      => (int)$resumeRow['total_price'],
+                'points_used'      => 0,
+                'discount_amount'  => 0,
+                'promo_note'       => $resumeRow['promo_note'] ?? null,
+                'transfer_content' => (string)($resumeRow['transfer_content'] ?? ''),
+                'qr_suffix'        => '',
+                'expires_at'       => $expiresAt,
+            ];
+            header("Location: index.php?action=checkout");
             exit;
         }
 
-        // Đơn đã thanh toán / đã hết hạn thì đưa về lịch sử vé
-        $bookingRow = $this->bookingModel->getBookingStatus((int)$_SESSION['pending_booking']['booking_id']);
-        if (!$bookingRow || $bookingRow['status'] !== 'pending') {
+        $pending = $_SESSION['pending_booking'] ?? null;
+        if (empty($pending['booking_id'])) { header("Location: index.php"); exit; }
+
+        $showtime   = $this->movieModel->getShowtimeDetail((int)$pending['showtime_id']);
+        $bookingRow = $this->bookingModel->getBookingStatus((int)$pending['booking_id']);
+        if (!$showtime || !$bookingRow || $bookingRow['status'] !== 'pending') {
             unset($_SESSION['pending_booking']);
             header("Location: index.php?action=history");
             exit;
         }
-        $secondsLeft = max(0, (int)$_SESSION['pending_booking']['expires_at'] - time());
 
-        $genres = $this->movieModel->getGenres();
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/checkout.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $this->render('checkout.php', [
+            'showtime'    => $showtime,
+            'secondsLeft' => max(0, (int)$pending['expires_at'] - time()),
+        ]);
     }
 
-    // 2b. Thanh toán trực tuyến riêng cho trang Combo Bắp Nước
+    // 4. Thanh toán VietQR riêng cho trang Combo Bắp Nước
     public function comboCheckout() {
         $this->requireLogin();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $cinemaName = trim($_POST['cinema_name'] ?? 'MOFLIX Cinema');
-            $postedCombos = $_POST['combos'] ?? [];
-            $catalog = [];
-            foreach (BookingModel::getConcessionItems() as $ci) {
-                $catalog[$ci['id']] = $ci;
-            }
+            [$totalPrice, $combosText] = $this->parsePostedCombos($_POST['combos'] ?? []);
+            if ($totalPrice <= 0 || $combosText === '') { header("Location: index.php?action=combos"); exit; }
 
-            $rawTotal = 0;
-            $labels = [];
-            if (is_array($postedCombos)) {
-                foreach ($postedCombos as $cId => $qtyRaw) {
-                    $qty = max(0, min(20, (int)$qtyRaw));
-                    if ($qty > 0 && isset($catalog[$cId])) {
-                        $rawTotal += $catalog[$cId]['price'] * $qty;
-                        $labels[] = $catalog[$cId]['name'] . ' ×' . $qty;
-                    }
-                }
-            }
-
-            if ($rawTotal <= 0 || empty($labels)) {
-                header("Location: index.php?action=combos");
-                exit;
-            }
-
-            $discountAmount = (int)round($rawTotal * 0.10);
-            $totalPrice = max(0, $rawTotal - $discountAmount);
-            $combosText = implode(', ', $labels);
             $generated = $this->generateTransferContent();
-
-            $orderId = $this->bookingModel->createPendingComboOrder(
-                $_SESSION['user']['id'],
-                $cinemaName,
-                $combosText,
-                $discountAmount,
-                $totalPrice,
-                $generated['transfer_content']
-            );
+            $orderId   = $this->bookingModel->createPendingComboOrder($_SESSION['user']['id'], $cinemaName, $combosText, 0, $totalPrice, $generated['transfer_content']);
 
             $_SESSION['pending_combo'] = [
-                'order_id' => $orderId,
-                'cinema_name' => $cinemaName,
-                'combos_text' => $combosText,
-                'raw_total' => $rawTotal,
-                'discount_amount' => $discountAmount,
-                'total_price' => $totalPrice,
+                'order_id'         => $orderId,
+                'cinema_name'      => $cinemaName,
+                'combos_text'      => $combosText,
+                'raw_total'        => $totalPrice,
+                'discount_amount'  => 0,
+                'total_price'      => $totalPrice,
                 'transfer_content' => $generated['transfer_content'],
-                'qr_suffix' => $generated['qr_suffix'],
-                'expires_at' => time() + 120,
+                'qr_suffix'        => $generated['qr_suffix'],
+                'expires_at'       => time() + 120,
             ];
-
             header("Location: index.php?action=combo_checkout");
             exit;
         }
 
         $pending = $_SESSION['pending_combo'] ?? null;
-        if (empty($pending['order_id'])) {
-            header("Location: index.php?action=combos");
-            exit;
-        }
+        if (empty($pending['order_id'])) { header("Location: index.php?action=combos"); exit; }
 
         $orderRow = $this->bookingModel->getComboOrderStatus((int)$pending['order_id']);
         if (!$orderRow || $orderRow['status'] !== 'pending') {
@@ -496,235 +344,44 @@ class BookingController {
             exit;
         }
 
-        $secondsLeft = max(0, (int)$pending['expires_at'] - time());
-        $genres = $this->movieModel->getGenres();
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/combo_checkout.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $this->render('combo_checkout.php', [
+            'pending'     => $pending,
+            'secondsLeft' => max(0, (int)$pending['expires_at'] - time()),
+        ]);
     }
 
-    // Lịch sử đặt đồ ăn / combo bắp nước
     public function comboHistory() {
         $this->requireLogin();
-        $comboOrders = $this->bookingModel->getComboOrdersByUser($_SESSION['user']['id']);
-        $genres = $this->movieModel->getGenres();
-
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/combo_history.php';
-        require __DIR__ . '/../views/layout/footer.php';
-    }
-
-    // API JSON: kiểm tra trạng thái thanh toán đơn đồ ăn
-    public function comboPaymentStatus() {
-        header('Content-Type: application/json; charset=utf-8');
-        $pending = $_SESSION['pending_combo'] ?? null;
-        if (empty($_SESSION['user']) || empty($pending['order_id'])) {
-            echo json_encode(['ok' => false, 'status' => 'none']);
-            exit;
-        }
-
-        $orderId = (int)$pending['order_id'];
-        $row = $this->bookingModel->getComboOrderStatus($orderId);
-        if (!$row || (int)$row['user_id'] !== (int)$_SESSION['user']['id']) {
-            echo json_encode(['ok' => false, 'status' => 'none']);
-            exit;
-        }
-
-        if ($row['status'] === 'pending') {
-            if ($this->checkExternalBankComboPayment($orderId, (string)($pending['transfer_content'] ?? ''), (int)($pending['total_price'] ?? 0))) {
-                $row['status'] = 'paid';
-            } elseif (time() >= (int)$pending['expires_at']) {
-                $this->bookingModel->markComboUnpaid($orderId);
-                $row['status'] = 'cancelled';
-            }
-        }
-
-        $result = 'pending';
-        if ($row['status'] === 'paid') {
-            $result = 'paid';
-        } elseif ($row['status'] === 'cancelled') {
-            $result = 'unpaid';
-        }
-
-        if ($result !== 'pending') {
-            unset($_SESSION['pending_combo'], $_SESSION['last_qr_suffix']);
-        }
-
-        echo json_encode([
-            'ok' => true,
-            'status' => $result,
-            'seconds_left' => max(0, (int)$pending['expires_at'] - time()),
+        $this->render('combo_history.php', [
+            'comboOrders' => $this->bookingModel->getComboOrdersByUser($_SESSION['user']['id']),
         ]);
-        exit;
     }
 
-    public function comboPaymentCancel() {
-        header('Content-Type: application/json; charset=utf-8');
-        $pending = $_SESSION['pending_combo'] ?? null;
-        if (!empty($_SESSION['user']) && !empty($pending['order_id'])) {
-            $mode = $_GET['mode'] ?? $_POST['mode'] ?? '';
-            if ($mode === 'back') {
-                $this->bookingModel->deletePendingComboOrder((int)$pending['order_id']);
-            } else {
-                $this->bookingModel->markComboUnpaid((int)$pending['order_id']);
-            }
-            unset($_SESSION['pending_combo'], $_SESSION['last_qr_suffix']);
-        }
-        echo json_encode(['ok' => true, 'status' => 'unpaid']);
-        exit;
-    }
-
-    private function checkExternalBankComboPayment(int $orderId, string $transferContent, int $amount): bool {
+    // 5. Kiểm tra biến động số dư qua API SePay / Casso (dùng chung cho cả Vé và Combo)
+    private function verifyBankTransaction(string $transferContent, int $amount): bool {
         $cfgFile = __DIR__ . '/../config/payment.php';
-        if (!file_exists($cfgFile) || $transferContent === '') {
-            return false;
-        }
-        $cfg = require $cfgFile;
-        $needle = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $transferContent));
+        if (!file_exists($cfgFile) || $transferContent === '') return false;
+
+        $cfg         = require $cfgFile;
+        $needle      = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $transferContent));
         $shortNeedle = preg_replace('/^SEVQR/', '', $needle);
 
         if (!empty($cfg['sepay_token'])) {
             $ctx = stream_context_create([
                 'http' => [
-                    'method' => 'GET',
-                    'header' => "Authorization: Bearer " . trim($cfg['sepay_token']) . "\r\nAccept: application/json\r\nUser-Agent: MOFLIX-Cinema/1.0\r\n",
+                    'method'  => 'GET',
+                    'header'  => "Authorization: Bearer " . trim($cfg['sepay_token']) . "\r\nAccept: application/json\r\nUser-Agent: MOFLIX-Cinema/1.0\r\n",
                     'timeout' => 4,
                 ],
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                ],
+                'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
             ]);
             $resp = @file_get_contents('https://my.sepay.vn/userapi/transactions/list?limit=15', false, $ctx);
             if ($resp) {
                 $json = json_decode($resp, true);
                 foreach (($json['transactions'] ?? []) as $tx) {
                     $txContent = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($tx['transaction_content'] ?? $tx['content'] ?? '')));
-                    $txIn = (int)round((float)($tx['amount_in'] ?? 0));
+                    $txIn      = (int)round((float)($tx['amount_in'] ?? 0));
                     if ($txIn >= $amount && (strpos($txContent, $needle) !== false || ($shortNeedle !== '' && strpos($txContent, $shortNeedle) !== false))) {
-                        $this->bookingModel->markComboPaid($orderId);
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    // API JSON: kiểm tra trạng thái thanh toán của đơn đang quét mã (tự hết hạn sau 2 phút)
-    public function paymentStatus() {
-        header('Content-Type: application/json; charset=utf-8');
-        $pending = $_SESSION['pending_booking'] ?? null;
-        if (empty($_SESSION['user']) || empty($pending['booking_id'])) {
-            echo json_encode(['ok' => false, 'status' => 'none']);
-            exit;
-        }
-
-        $bookingId = (int)$pending['booking_id'];
-        $row = $this->bookingModel->getBookingStatus($bookingId);
-        if (!$row || (int)$row['user_id'] !== (int)$_SESSION['user']['id']) {
-            echo json_encode(['ok' => false, 'status' => 'none']);
-            exit;
-        }
-
-        // Nếu đơn đang chờ thanh toán -> kiểm tra giao dịch thực tế qua API ngân hàng (SePay / Casso nếu có cấu hình)
-        if ($row['status'] === 'pending') {
-            if ($this->checkExternalBankPayment($bookingId, (string)($pending['transfer_content'] ?? ''), (int)($pending['total_price'] ?? 0))) {
-                $row['status'] = 'paid';
-            } elseif (time() >= (int)$pending['expires_at']) {
-                $this->bookingModel->markUnpaid($bookingId);
-                $row['status'] = 'cancelled';
-            }
-        }
-
-        $result = 'pending';
-        if (in_array($row['status'], ['paid', 'confirmed', 'used'], true)) {
-            $result = 'paid';
-        } elseif (in_array($row['status'], ['cancelled', 'refunded'], true)) {
-            $result = 'unpaid';
-        }
-
-        if ($result !== 'pending') {
-            unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
-        }
-
-        echo json_encode([
-            'ok' => true,
-            'status' => $result,
-            'seconds_left' => max(0, (int)$pending['expires_at'] - time())
-        ]);
-        exit;
-    }
-
-    // Khách hàng thoát / không thanh toán -> đánh dấu Chưa thanh toán (hoặc xóa hẳn nếu quay lại chọn ghế)
-    public function paymentCancel() {
-        header('Content-Type: application/json; charset=utf-8');
-        $pending = $_SESSION['pending_booking'] ?? null;
-        if (!empty($_SESSION['user']) && !empty($pending['booking_id'])) {
-            $mode = $_GET['mode'] ?? $_POST['mode'] ?? '';
-            if ($mode === 'back') {
-                $this->bookingModel->deletePendingBooking((int)$pending['booking_id']);
-            } else {
-                $this->bookingModel->markUnpaid((int)$pending['booking_id'], 'Khách hàng không thanh toán / hết thời gian giữ mã.');
-            }
-            unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
-        }
-        echo json_encode(['ok' => true, 'status' => 'unpaid']);
-        exit;
-    }
-
-    // Xác nhận thanh toán: Bắt buộc kiểm tra giao dịch thực tế qua API ngân hàng, không tự động cho qua miễn phí
-    public function paymentConfirmNow() {
-        header('Content-Type: application/json; charset=utf-8');
-        $pending = $_SESSION['pending_booking'] ?? null;
-        if (!empty($_SESSION['user']) && !empty($pending['booking_id'])) {
-            $bookingId = (int)$pending['booking_id'];
-            $transferContent = (string)($pending['transfer_content'] ?? '');
-            $amount = (int)($pending['total_price'] ?? 0);
-
-            if ($this->checkExternalBankPayment($bookingId, $transferContent, $amount)) {
-                unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
-                echo json_encode(['ok' => true, 'status' => 'paid']);
-                exit;
-            }
-            echo json_encode(['ok' => false, 'status' => 'pending', 'message' => 'Hệ thống đang chờ ngân hàng xác nhận giao dịch chuyển khoản.']);
-            exit;
-        }
-        echo json_encode(['ok' => false]);
-        exit;
-    }
-
-    // Kiểm tra biến động số dư tự động qua SePay / Casso API (nếu được cấu hình trong config/payment.php)
-    private function checkExternalBankPayment(int $bookingId, string $transferContent, int $amount): bool {
-        $cfgFile = __DIR__ . '/../config/payment.php';
-        if (!file_exists($cfgFile) || $transferContent === '') {
-            return false;
-        }
-        $cfg = require $cfgFile;
-        $needle = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $transferContent));
-        // Mã rút gọn không kèm SEVQR để phòng trường hợp ngân hàng tách chữ SEVQR riêng
-        $shortNeedle = preg_replace('/^SEVQR/', '', $needle);
-
-        if (!empty($cfg['sepay_token'])) {
-            $ctx = stream_context_create([
-                'http' => [
-                    'method' => 'GET',
-                    'header' => "Authorization: Bearer " . trim($cfg['sepay_token']) . "\r\nAccept: application/json\r\nUser-Agent: MOFLIX-Cinema/1.0\r\n",
-                    'timeout' => 4
-                ],
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false
-                ]
-            ]);
-            $resp = @file_get_contents('https://my.sepay.vn/userapi/transactions/list?limit=15', false, $ctx);
-            if ($resp) {
-                $json = json_decode($resp, true);
-                foreach (($json['transactions'] ?? []) as $tx) {
-                    $txContent = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($tx['transaction_content'] ?? $tx['content'] ?? '')));
-                    $txIn = (int)round((float)($tx['amount_in'] ?? 0));
-                    if ($txIn >= $amount && (strpos($txContent, $needle) !== false || ($shortNeedle !== '' && strpos($txContent, $shortNeedle) !== false))) {
-                        $this->bookingModel->markPaid($bookingId, 'Tự động xác nhận qua SePay (' . number_format($txIn, 0, ',', '.') . 'đ).');
                         return true;
                     }
                 }
@@ -734,38 +391,121 @@ class BookingController {
         if (!empty($cfg['casso_api_key'])) {
             $ctx = stream_context_create([
                 'http' => [
-                    'method' => 'GET',
-                    'header' => "Authorization: Apikey " . trim($cfg['casso_api_key']) . "\r\nAccept: application/json\r\n",
-                    'timeout' => 3
-                ]
+                    'method'  => 'GET',
+                    'header'  => "Authorization: Apikey " . trim($cfg['casso_api_key']) . "\r\nAccept: application/json\r\n",
+                    'timeout' => 3,
+                ],
             ]);
             $resp = @file_get_contents('https://oauth.casso.vn/v2/transactions?pageSize=15&sort=DESC', false, $ctx);
             if ($resp) {
                 $json = json_decode($resp, true);
                 foreach (($json['data']['records'] ?? []) as $tx) {
                     $txContent = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($tx['description'] ?? '')));
-                    $txIn = (int)round((float)($tx['amount'] ?? 0));
+                    $txIn      = (int)round((float)($tx['amount'] ?? 0));
                     if ($txIn >= $amount && strpos($txContent, $needle) !== false) {
-                        $this->bookingModel->markPaid($bookingId, 'Tự động xác nhận qua Casso (' . number_format($txIn, 0, ',', '.') . 'đ).');
                         return true;
                     }
                 }
             }
         }
-
         return false;
     }
 
-    // Webhook ngân hàng (SePay / Casso...) gọi tới khi có tiền chuyển vào tài khoản (có kiểm tra Secret Key)
-    public function paymentWebhook() {
-        header('Content-Type: application/json; charset=utf-8');
+    public function comboPaymentStatus() {
+        $pending = $_SESSION['pending_combo'] ?? null;
+        if (empty($_SESSION['user']) || empty($pending['order_id'])) $this->jsonReply(['ok' => false, 'status' => 'none']);
 
-        $cfgFile = __DIR__ . '/../config/payment.php';
-        $cfg = file_exists($cfgFile) ? (require $cfgFile) : [];
+        $orderId = (int)$pending['order_id'];
+        $row     = $this->bookingModel->getComboOrderStatus($orderId);
+        if (!$row || (int)$row['user_id'] !== (int)$_SESSION['user']['id']) $this->jsonReply(['ok' => false, 'status' => 'none']);
+
+        if ($row['status'] === 'pending') {
+            if ($this->verifyBankTransaction((string)($pending['transfer_content'] ?? ''), (int)($pending['total_price'] ?? 0))) {
+                $this->bookingModel->markComboPaid($orderId);
+                $row['status'] = 'paid';
+            } elseif (time() >= (int)$pending['expires_at']) {
+                $this->bookingModel->markComboUnpaid($orderId);
+                $row['status'] = 'cancelled';
+            }
+        }
+
+        $result = ($row['status'] === 'paid') ? 'paid' : (($row['status'] === 'cancelled') ? 'unpaid' : 'pending');
+        if ($result !== 'pending') unset($_SESSION['pending_combo'], $_SESSION['last_qr_suffix']);
+
+        $this->jsonReply(['ok' => true, 'status' => $result, 'seconds_left' => max(0, (int)$pending['expires_at'] - time())]);
+    }
+
+    public function comboPaymentCancel() {
+        $pending = $_SESSION['pending_combo'] ?? null;
+        if (!empty($_SESSION['user']) && !empty($pending['order_id'])) {
+            $mode = $_GET['mode'] ?? $_POST['mode'] ?? '';
+            if ($mode === 'back') $this->bookingModel->deletePendingComboOrder((int)$pending['order_id']);
+            else $this->bookingModel->markComboUnpaid((int)$pending['order_id']);
+            unset($_SESSION['pending_combo'], $_SESSION['last_qr_suffix']);
+        }
+        $this->jsonReply(['ok' => true, 'status' => 'unpaid']);
+    }
+
+    public function paymentStatus() {
+        $pending = $_SESSION['pending_booking'] ?? null;
+        if (empty($_SESSION['user']) || empty($pending['booking_id'])) $this->jsonReply(['ok' => false, 'status' => 'none']);
+
+        $bookingId = (int)$pending['booking_id'];
+        $row       = $this->bookingModel->getBookingStatus($bookingId);
+        if (!$row || (int)$row['user_id'] !== (int)$_SESSION['user']['id']) $this->jsonReply(['ok' => false, 'status' => 'none']);
+
+        if ($row['status'] === 'pending') {
+            if ($this->verifyBankTransaction((string)($pending['transfer_content'] ?? ''), (int)($pending['total_price'] ?? 0))) {
+                $this->bookingModel->markPaid($bookingId, 'Tự động xác nhận chuyển khoản qua API ngân hàng.');
+                $row['status'] = 'paid';
+            } elseif (time() >= (int)$pending['expires_at']) {
+                $this->bookingModel->markUnpaid($bookingId);
+                $row['status'] = 'cancelled';
+            }
+        }
+
+        $result = in_array($row['status'], ['paid', 'confirmed', 'used'], true)
+            ? 'paid'
+            : (in_array($row['status'], ['cancelled', 'refunded'], true) ? 'unpaid' : 'pending');
+
+        if ($result !== 'pending') unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
+
+        $this->jsonReply(['ok' => true, 'status' => $result, 'seconds_left' => max(0, (int)$pending['expires_at'] - time())]);
+    }
+
+    public function paymentCancel() {
+        $pending = $_SESSION['pending_booking'] ?? null;
+        if (!empty($_SESSION['user']) && !empty($pending['booking_id'])) {
+            $mode = $_GET['mode'] ?? $_POST['mode'] ?? '';
+            if ($mode === 'back') $this->bookingModel->deletePendingBooking((int)$pending['booking_id']);
+            else $this->bookingModel->markUnpaid((int)$pending['booking_id'], 'Khách hàng không thanh toán / hết thời gian giữ mã.');
+            unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
+        }
+        $this->jsonReply(['ok' => true, 'status' => 'unpaid']);
+    }
+
+    public function paymentConfirmNow() {
+        $pending = $_SESSION['pending_booking'] ?? null;
+        if (!empty($_SESSION['user']) && !empty($pending['booking_id'])) {
+            $bookingId = (int)$pending['booking_id'];
+            if ($this->verifyBankTransaction((string)($pending['transfer_content'] ?? ''), (int)($pending['total_price'] ?? 0))) {
+                $this->bookingModel->markPaid($bookingId, 'Xác nhận chuyển khoản qua API ngân hàng.');
+                unset($_SESSION['pending_booking'], $_SESSION['last_qr_suffix']);
+                $this->jsonReply(['ok' => true, 'status' => 'paid']);
+            }
+            $this->jsonReply(['ok' => false, 'status' => 'pending', 'message' => 'Hệ thống đang chờ ngân hàng xác nhận giao dịch chuyển khoản.']);
+        }
+        $this->jsonReply(['ok' => false]);
+    }
+
+    // Webhook ngân hàng (SePay / Casso) có xác thực Secret Key
+    public function paymentWebhook() {
+        $cfgFile        = __DIR__ . '/../config/payment.php';
+        $cfg            = file_exists($cfgFile) ? (require $cfgFile) : [];
         $expectedSecret = trim((string)($cfg['webhook_secret'] ?? ''));
         $sepayToken     = trim((string)($cfg['sepay_token'] ?? ''));
 
-        $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+        $authHeader  = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
         $providedKey = '';
         if (preg_match('/^(?:Apikey|Bearer)\s+(.+)$/i', trim($authHeader), $m)) {
             $providedKey = trim($m[1]);
@@ -773,126 +513,75 @@ class BookingController {
             $providedKey = trim((string)$_GET['secret']);
         }
 
-        $isAuthorized = false;
-        if ($providedKey !== '') {
-            if ($expectedSecret !== '' && hash_equals($expectedSecret, $providedKey)) {
-                $isAuthorized = true;
-            } elseif ($sepayToken !== '' && hash_equals($sepayToken, $providedKey)) {
-                $isAuthorized = true;
-            }
-        }
-
+        $isAuthorized = $providedKey !== '' && (
+            ($expectedSecret !== '' && hash_equals($expectedSecret, $providedKey)) ||
+            ($sepayToken !== '' && hash_equals($sepayToken, $providedKey))
+        );
         if (!$isAuthorized) {
-            http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Unauthorized webhook request']);
-            exit;
+            $this->jsonReply(['success' => false, 'message' => 'Unauthorized webhook request'], 403);
         }
 
-        $raw = file_get_contents('php://input');
-        $data = json_decode($raw, true) ?: $_POST;
-
+        $data    = json_decode((string)file_get_contents('php://input'), true) ?: $_POST;
         $content = (string)($data['content'] ?? $data['description'] ?? '');
-        $amount = (int)($data['transferAmount'] ?? $data['amount'] ?? 0);
-        $type = (string)($data['transferType'] ?? 'in');
+        $amount  = (int)($data['transferAmount'] ?? $data['amount'] ?? 0);
+        $type    = (string)($data['transferType'] ?? 'in');
 
         if ($type !== 'in' || $content === '' || $amount <= 0) {
-            echo json_encode(['success' => false, 'message' => 'Giao dịch không hợp lệ']);
-            exit;
+            $this->jsonReply(['success' => false, 'message' => 'Giao dịch không hợp lệ']);
         }
 
         $bookingId = $this->bookingModel->findPendingByTransfer($content, $amount);
         if ($bookingId > 0) {
             $this->bookingModel->markPaid($bookingId, 'Webhook ngân hàng xác nhận chuyển khoản ' . number_format($amount, 0, ',', '.') . 'đ.');
-            echo json_encode(['success' => true, 'booking_id' => $bookingId]);
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Không tìm thấy đơn phù hợp']);
+            $this->jsonReply(['success' => true, 'booking_id' => $bookingId]);
         }
-        exit;
+        $this->jsonReply(['success' => false, 'message' => 'Không tìm thấy đơn phù hợp']);
     }
 
     private function generateTransferContent(): array {
-        $letters = range('A', 'Z');
-        $lastLetter = $_SESSION['last_qr_suffix'] ?? '';
-        $availableLetters = array_values(array_filter($letters, function ($ch) use ($lastLetter) {
-            return $ch !== $lastLetter;
-        }));
-        $randomLetter = $availableLetters[array_rand($availableLetters)];
+        $letters      = range('A', 'Z');
+        $lastLetter   = $_SESSION['last_qr_suffix'] ?? '';
+        $available    = array_values(array_filter($letters, fn($ch) => $ch !== $lastLetter));
+        $randomLetter = $available[array_rand($available)];
         $_SESSION['last_qr_suffix'] = $randomLetter;
 
         $userPhone = preg_replace('/[^0-9]/', '', $_SESSION['user']['phone'] ?? '');
-        $transferContent = !empty($userPhone)
-            ? ('SEVQR VEPHIM ' . $userPhone . ' ' . $randomLetter)
-            : ('SEVQR VEPHIM ' . $randomLetter);
-
-        // Bắt buộc có tiền tố SEVQR để VietinBank API Banking đẩy biến động số dư sang SePay tức thì
-        return [
-            'transfer_content' => $transferContent,
-            'qr_suffix' => $randomLetter
-        ];
+        $content   = !empty($userPhone) ? "SEVQR VEPHIM {$userPhone} {$randomLetter}" : "SEVQR VEPHIM {$randomLetter}";
+        return ['transfer_content' => $content, 'qr_suffix' => $randomLetter];
     }
 
-    // 3. Chặn tạo vé trực tiếp không qua kiểm tra thanh toán ngân hàng
     public function processPayment() {
         $this->requireLogin();
-        if (!empty($_SESSION['pending_booking']['booking_id'])) {
-            header("Location: index.php?action=checkout");
-            exit;
-        }
-        header("Location: index.php");
+        header("Location: " . (!empty($_SESSION['pending_booking']['booking_id']) ? "index.php?action=checkout" : "index.php"));
         exit;
     }
 
-    // 4. Đặt vé xem phim thành công
     public function success() {
         $this->requireLogin();
-
-        $bookingId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-        $booking = $this->bookingModel->getBookingById($bookingId, $_SESSION['user']['id']);
-        if (!$booking) {
-            header("Location: index.php");
-            exit;
-        }
-
-        $genres = $this->movieModel->getGenres();
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/success.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $booking = $this->bookingModel->getBookingById((int)($_GET['id'] ?? 0), $_SESSION['user']['id']);
+        if (!$booking) { header("Location: index.php"); exit; }
+        $this->render('success.php', compact('booking'));
     }
 
-    // 5. Xem lịch sử vé đã đặt
     public function history() {
         $this->requireLogin();
-
-        $bookings = $this->bookingModel->getBookingsByUser($_SESSION['user']['id']);
-        $genres = $this->movieModel->getGenres();
-
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/history.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $this->render('history.php', [
+            'bookings' => $this->bookingModel->getBookingsByUser($_SESSION['user']['id']),
+        ]);
     }
 
-    // Đặt vé nhanh / Mua vé từ header & thanh tiện ích
     public function quickBooking() {
-        $genres = $this->movieModel->getGenres();
-        $movies = $this->movieModel->getMovies(null, null, '', 'now_showing');
-        $cities = ['TP. Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng', 'Hải Phòng', 'Cần Thơ', 'Quảng Ninh'];
-
-        require __DIR__ . '/../views/layout/header.php';
-        require __DIR__ . '/../views/booking/quick.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        $this->render('quick.php', [
+            'movies' => $this->movieModel->getMovies(null, null, '', 'now_showing'),
+            'cities' => ['TP. Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng', 'Hải Phòng', 'Cần Thơ', 'Quảng Ninh'],
+        ]);
     }
 
-    // API JSON lấy danh sách rạp & suất chiếu theo phim + thành phố
     public function quickBookingShowtimes() {
-        header('Content-Type: application/json; charset=utf-8');
         $movieId = (int)($_GET['movie_id'] ?? 0);
-        $city = trim($_GET['city'] ?? '');
-        if ($movieId <= 0) {
-            echo json_encode(['ok' => false, 'cinemas' => []]);
-            exit;
-        }
+        $city    = trim($_GET['city'] ?? '');
+        if ($movieId <= 0) $this->jsonReply(['ok' => false, 'cinemas' => []]);
 
-        $showtimes = $this->movieModel->getShowtimesByMovie($movieId);
         $detectCity = function ($addr) {
             $addr = (string)$addr;
             if (stripos($addr, 'Hồ Chí Minh') !== false || stripos($addr, 'TP.HCM') !== false || stripos($addr, 'TP. HCM') !== false) return 'TP. Hồ Chí Minh';
@@ -905,30 +594,20 @@ class BookingController {
         };
 
         $grouped = [];
-        foreach ($showtimes as $st) {
-            $cCity = $detectCity($st['cinema_address'] ?? '');
-            if ($city !== '' && $cCity !== $city) {
-                continue;
-            }
+        foreach ($this->movieModel->getShowtimesByMovie($movieId) as $st) {
+            if ($city !== '' && $detectCity($st['cinema_address'] ?? '') !== $city) continue;
             $cId = (int)$st['cinema_id'];
             if (!isset($grouped[$cId])) {
-                $grouped[$cId] = [
-                    'cinema_id' => $cId,
-                    'cinema_name' => $st['cinema_name'],
-                    'items' => []
-                ];
+                $grouped[$cId] = ['cinema_id' => $cId, 'cinema_name' => $st['cinema_name'], 'items' => []];
             }
             $grouped[$cId]['items'][] = [
-                'id' => (int)$st['id'],
+                'id'        => (int)$st['id'],
                 'show_date' => $st['show_date'],
                 'show_time' => substr($st['show_time'], 0, 5),
                 'room_name' => $st['room_name'],
-                'price' => (int)$st['price']
+                'price'     => (int)$st['price'],
             ];
         }
-
-        echo json_encode(['ok' => true, 'cinemas' => array_values($grouped)]);
-        exit;
+        $this->jsonReply(['ok' => true, 'cinemas' => array_values($grouped)]);
     }
 }
-

@@ -12,9 +12,9 @@
                     class="review-like-btn <?= $isLiked ? 'is-liked' : '' ?>"
                     data-review-id="<?= $rid ?>"
                     <?= !empty($isAdminViewer) ? 'disabled data-readonly="1" title="Chỉ xem (tài khoản quản trị không được ấn thích)"' : '' ?>>
-                👍 Thích <span class="like-count" <?= $likeCount > 0 ? '' : 'style="display:none;"' ?>><?= $likeCount > 0 ? $likeCount : '' ?></span>
+                <span class="material-symbols-outlined mi" aria-hidden="true">thumb_up</span> Thích <span class="like-count" <?= $likeCount > 0 ? '' : 'style="display:none;"' ?>><?= $likeCount > 0 ? $likeCount : '' ?></span>
             </button>
-            <span class="review-views">👁 <?= number_format($review['views'], 0, ',', '.') ?></span>
+            <span class="review-views"><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span> <?= number_format($review['views'], 0, ',', '.') ?></span>
             <span class="review-genre-tag"><?= htmlspecialchars($review['genre']) ?></span>
         </div>
 
@@ -62,8 +62,8 @@
                                     </a>
                                 </h4>
                                 <div class="other-review-meta">
-                                    <span>👁 <?= number_format($or['views'], 0, ',', '.') ?></span>
-                                    <span>👍 <?= $or['likes'] ?></span>
+                                    <span><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span> <?= number_format($or['views'], 0, ',', '.') ?></span>
+                                    <span><span class="material-symbols-outlined mi" aria-hidden="true">thumb_up</span> <?= $or['likes'] ?></span>
                                 </div>
                             </div>
                         </article>

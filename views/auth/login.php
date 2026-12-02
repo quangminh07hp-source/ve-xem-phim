@@ -1,6 +1,6 @@
 <div class="auth-wrapper">
     <div class="auth-card">
-        <h2>🔐 Đăng Nhập Tài Khoản</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">lock</span> Đăng Nhập Tài Khoản</h2>
         <p class="auth-sub">Đăng nhập để chọn ghế, thanh toán online và lưu lịch sử vé</p>
 
         <?php if (!empty($_GET['reset']) && $_GET['reset'] === 'success'): ?>

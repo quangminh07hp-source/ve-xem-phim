@@ -136,7 +136,7 @@
             <label for="curPassIn">Mật khẩu hiện tại</label>
             <div class="pw-modal-input-wrap">
                 <input type="password" id="curPassIn" placeholder="Nhập Mật khẩu hiện tại" autocomplete="current-password">
-                <button type="button" class="pw-eye-btn" data-target="curPassIn" aria-label="Hiện/Ẩn mật khẩu">👁</button>
+                <button type="button" class="pw-eye-btn" data-target="curPassIn" aria-label="Hiện/Ẩn mật khẩu"><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span></button>
             </div>
         </div>
 
@@ -144,7 +144,7 @@
             <label for="newPassIn">Mật khẩu mới</label>
             <div class="pw-modal-input-wrap">
                 <input type="password" id="newPassIn" placeholder="Nhập Mật khẩu mới" autocomplete="new-password">
-                <button type="button" class="pw-eye-btn" data-target="newPassIn" aria-label="Hiện/Ẩn mật khẩu">👁</button>
+                <button type="button" class="pw-eye-btn" data-target="newPassIn" aria-label="Hiện/Ẩn mật khẩu"><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span></button>
             </div>
         </div>
 
@@ -152,7 +152,7 @@
             <label for="confirmPassIn">Xác nhận mật khẩu mới</label>
             <div class="pw-modal-input-wrap">
                 <input type="password" id="confirmPassIn" placeholder="Xác nhận mật khẩu mới" autocomplete="new-password">
-                <button type="button" class="pw-eye-btn" data-target="confirmPassIn" aria-label="Hiện/Ẩn mật khẩu">👁</button>
+                <button type="button" class="pw-eye-btn" data-target="confirmPassIn" aria-label="Hiện/Ẩn mật khẩu"><span class="material-symbols-outlined mi" aria-hidden="true">visibility</span></button>
             </div>
         </div>
 

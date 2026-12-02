@@ -1,15 +1,12 @@
 <?php
-/**
- * Xác thực & phân quyền cho trang quản trị.
- * Mọi kiểm tra đều thực hiện ở backend (đọc lại quyền từ CSDL mỗi request).
- */
+// Quản lý đăng nhập & phân quyền khu vực Admin
 class Auth {
     const SUPER_ADMIN = 1;
-    const ADMIN = 2;
-    const STAFF = 3;
-    const USER = 4;
+    const ADMIN       = 2;
+    const STAFF       = 3;
+    const USER        = 4;
 
-    private static $user = false;
+    private static $user  = false;
     private static $perms = null;
 
     public static function attempt($email, $password) {
@@ -36,28 +33,26 @@ class Auth {
     }
 
     public static function logout() {
-        if (self::user()) {
-            log_activity('admin_logout', 'Đăng xuất trang quản trị');
-        }
+        if (self::user()) log_activity('admin_logout', 'Đăng xuất trang quản trị');
         unset($_SESSION['admin_id'], $_SESSION['admin_csrf']);
         self::$user = null;
     }
 
-    /** Người dùng quản trị hiện tại (đọc lại từ CSDL để cập nhật khóa/đổi quyền ngay lập tức) */
     public static function user() {
-        if (self::$user !== false) {
-            return self::$user;
-        }
+        if (self::$user !== false) return self::$user;
         self::$user = null;
+
         if (empty($_SESSION['admin_id']) && !empty($_SESSION['user']['id'])) {
             $_SESSION['admin_id'] = (int)$_SESSION['user']['id'];
         }
         if (!empty($_SESSION['admin_id'])) {
-            $stmt = db()->prepare("SELECT u.*, r.name AS role_name, r.code AS role_code, c.name AS cinema_name
-                                   FROM users u
-                                   JOIN roles r ON r.id = u.role_id
-                                   LEFT JOIN cinemas c ON c.id = u.cinema_id
-                                   WHERE u.id = ?");
+            $stmt = db()->prepare("
+                SELECT u.*, r.name AS role_name, r.code AS role_code, c.name AS cinema_name
+                FROM users u
+                JOIN roles r ON r.id = u.role_id
+                LEFT JOIN cinemas c ON c.id = u.cinema_id
+                WHERE u.id = ?
+            ");
             $stmt->execute([$_SESSION['admin_id']]);
             $u = $stmt->fetch();
             if ($u && $u['status'] === 'active' && (int)$u['role_id'] !== self::USER) {
@@ -69,35 +64,16 @@ class Auth {
         return self::$user;
     }
 
-    public static function requireLogin() {
-        if (!self::user()) {
-            redirect('login.php');
-        }
-    }
-
-    public static function roleId() {
-        $u = self::user();
-        return $u ? (int)$u['role_id'] : 0;
-    }
-
-    public static function isSuperAdmin() {
-        return self::roleId() === self::SUPER_ADMIN;
-    }
-
-    public static function isStaff() {
-        return self::roleId() === self::STAFF;
-    }
+    public static function requireLogin() { if (!self::user()) redirect('login.php'); }
+    public static function roleId()       { $u = self::user(); return $u ? (int)$u['role_id'] : 0; }
+    public static function isSuperAdmin() { return self::roleId() === self::SUPER_ADMIN; }
+    public static function isStaff()      { return self::roleId() === self::STAFF; }
 
     public static function can($permission) {
-        if (!self::user()) {
-            return false;
-        }
-        if (self::isSuperAdmin()) {
-            return true;
-        }
-        if ($permission === 'roles') {
-            return false;
-        }
+        if (!self::user()) return false;
+        if (self::isSuperAdmin()) return true;
+        if ($permission === 'roles') return false;
+
         if (self::$perms === null) {
             $stmt = db()->prepare("SELECT permission FROM role_permissions WHERE role_id = ?");
             $stmt->execute([self::roleId()]);
@@ -107,27 +83,20 @@ class Auth {
     }
 
     public static function authorize($permission) {
-        if (!self::can($permission)) {
-            self::forbidden();
-        }
+        if (!self::can($permission)) self::forbidden();
     }
 
     public static function forbidden($message = 'Bạn không có quyền truy cập chức năng này.') {
         http_response_code(403);
-        log_activity('forbidden', $message . ' (' . ($_SERVER['REQUEST_URI'] ?? '') . ')');
-        $content = '<div class="card empty-big"><div class="empty-icon">⛔</div><h2>403 - Không có quyền</h2><p>' . e($message) . '</p><a class="btn btn-primary" href="index.php">Về trang tổng quan</a></div>';
-        $title = 'Không có quyền truy cập';
+        log_activity('forbidden', $message);
+        $content = '<div class="card empty-big"><h2>403 - Không có quyền</h2><p>' . e($message) . '</p><a class="btn btn-primary" href="index.php">Về trang tổng quan</a></div>';
+        $title   = 'Không có quyền truy cập';
         require ADMIN_ROOT . '/views/layout.php';
         exit;
     }
 
-    /**
-     * Phạm vi rạp của nhân viên. null = không giới hạn (tất cả rạp).
-     */
     public static function cinemaScope() {
-        if (!self::isStaff()) {
-            return null;
-        }
+        if (!self::isStaff()) return null;
         $cid = (int)(self::user()['cinema_id'] ?? 0);
         return $cid > 0 ? $cid : null;
     }
@@ -143,4 +112,3 @@ class Auth {
         }
     }
 }
-

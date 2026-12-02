@@ -1,7 +1,6 @@
 # Không đẩy các file chứa API Key, Token ngân hàng và Secret lên GitHub công khai
 .env
 config/gemini.php
-config/openai.php
 config/payment.php
 config/google.php
 config/mail.php

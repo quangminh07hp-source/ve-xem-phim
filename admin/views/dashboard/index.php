@@ -1,27 +1,27 @@
 <div class="grid grid-4">
     <div class="card stat-card">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><span class="material-symbols-outlined mi" aria-hidden="true">payments</span></div>
         <div>
             <div class="stat-label">Tổng doanh thu</div>
             <div class="stat-value"><?= money($totalRevenue) ?></div>
         </div>
     </div>
     <div class="card stat-card">
-        <div class="stat-icon">🎟️</div>
+        <div class="stat-icon"><span class="material-symbols-outlined mi" aria-hidden="true">confirmation_number</span></div>
         <div>
             <div class="stat-label">Tổng vé đã bán</div>
             <div class="stat-value"><?= number_format($totalTickets) ?></div>
         </div>
     </div>
     <div class="card stat-card">
-        <div class="stat-icon">🎬</div>
+        <div class="stat-icon"><span class="material-symbols-outlined mi" aria-hidden="true">movie</span></div>
         <div>
             <div class="stat-label">Tổng số phim</div>
             <div class="stat-value"><?= number_format($totalMovies) ?></div>
         </div>
     </div>
     <div class="card stat-card">
-        <div class="stat-icon">👥</div>
+        <div class="stat-icon"><span class="material-symbols-outlined mi" aria-hidden="true">group</span></div>
         <div>
             <div class="stat-label">Khách hàng</div>
             <div class="stat-value"><?= number_format($totalUsers) ?></div>
@@ -34,16 +34,16 @@
         <h2>Truy cập nhanh các chức năng quản trị</h2>
     </div>
     <div class="toolbar" style="margin-bottom:0;">
-        <?php if (Auth::can('cinemas')): ?><a class="btn btn-light" href="<?= url('cinemas') ?>">🏢 Quản lý rạp (<?= (int)$totalCinemas ?>)</a><?php endif; ?>
-        <?php if (Auth::can('genres')): ?><a class="btn btn-light" href="<?= url('genres') ?>">🏷️ Quản lý thể loại</a><?php endif; ?>
-        <?php if (Auth::can('rooms')): ?><a class="btn btn-light" href="<?= url('rooms') ?>">🚪 Quản lý phòng chiếu (<?= (int)$totalRooms ?>)</a><?php endif; ?>
-        <?php if (Auth::can('movies')): ?><a class="btn btn-light" href="<?= url('movies') ?>">🎬 Quản lý phim (<?= (int)$totalMovies ?>)</a><?php endif; ?>
-        <?php if (Auth::can('showtimes')): ?><a class="btn btn-light" href="<?= url('showtimes') ?>">🕒 Quản lý suất chiếu</a><?php endif; ?>
-        <?php if (Auth::can('bookings')): ?><a class="btn btn-light" href="<?= url('bookings') ?>">🎟️ Quản lý đơn đặt vé</a><?php endif; ?>
-        <?php if (Auth::can('comments')): ?><a class="btn btn-light" href="<?= url('comments') ?>">💬 Quản lý bình luận</a><?php endif; ?>
-        <?php if (Auth::can('users')): ?><a class="btn btn-light" href="<?= url('users') ?>">👥 Quản lý người dùng</a><?php endif; ?>
-        <?php if (Auth::can('roles')): ?><a class="btn btn-light" href="<?= url('roles') ?>">🔐 Phân quyền</a><?php endif; ?>
-        <?php if (Auth::can('stats')): ?><a class="btn btn-primary" href="<?= url('stats') ?>">📈 Báo cáo & Thống kê</a><?php endif; ?>
+        <?php if (Auth::can('cinemas')): ?><a class="btn btn-light" href="<?= url('cinemas') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">apartment</span> Quản lý rạp (<?= (int)$totalCinemas ?>)</a><?php endif; ?>
+        <?php if (Auth::can('genres')): ?><a class="btn btn-light" href="<?= url('genres') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">sell</span> Quản lý thể loại</a><?php endif; ?>
+        <?php if (Auth::can('rooms')): ?><a class="btn btn-light" href="<?= url('rooms') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">meeting_room</span> Quản lý phòng chiếu (<?= (int)$totalRooms ?>)</a><?php endif; ?>
+        <?php if (Auth::can('movies')): ?><a class="btn btn-light" href="<?= url('movies') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">movie</span> Quản lý phim (<?= (int)$totalMovies ?>)</a><?php endif; ?>
+        <?php if (Auth::can('showtimes')): ?><a class="btn btn-light" href="<?= url('showtimes') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">schedule</span> Quản lý suất chiếu</a><?php endif; ?>
+        <?php if (Auth::can('bookings')): ?><a class="btn btn-light" href="<?= url('bookings') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">confirmation_number</span> Quản lý đơn đặt vé</a><?php endif; ?>
+        <?php if (Auth::can('comments')): ?><a class="btn btn-light" href="<?= url('comments') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">chat</span> Quản lý bình luận</a><?php endif; ?>
+        <?php if (Auth::can('users')): ?><a class="btn btn-light" href="<?= url('users') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">group</span> Quản lý người dùng</a><?php endif; ?>
+        <?php if (Auth::can('roles')): ?><a class="btn btn-light" href="<?= url('roles') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">lock</span> Phân quyền</a><?php endif; ?>
+        <?php if (Auth::can('stats')): ?><a class="btn btn-primary" href="<?= url('stats') ?>"><span class="material-symbols-outlined mi" aria-hidden="true">trending_up</span> Báo cáo & Thống kê</a><?php endif; ?>
     </div>
 </div>
 

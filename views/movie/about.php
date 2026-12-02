@@ -35,13 +35,6 @@
             </div>
 
             <div class="about-section-block">
-                <h2>Ưu Đãi Hấp Dẫn &amp; Đặc Quyền Thành Viên (<a href="index.php?action=promotions" class="about-link">Chương Trình Khuyến Mãi</a>)</h2>
-                <p>
-                    Liên tục cập nhật các mã giảm giá, combo bắp nước tiết kiệm và chính sách tích điểm đổi quà dành riêng cho tài khoản thành viên MOFLIX.
-                </p>
-            </div>
-
-            <div class="about-section-block">
                 <h2>Trợ Lý Thông Minh &amp; Hỗ Trợ 24/7 (<a href="index.php?open_chat=1" class="about-link">Chatbot AI</a>)</h2>
                 <p>
                     Tích hợp công nghệ Chatbot AI hiện đại giúp giải đáp tức thì mọi thắc mắc về lịch chiếu, hướng dẫn đặt vé, thông tin phim cũng như tiếp nhận mọi

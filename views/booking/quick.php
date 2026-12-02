@@ -63,7 +63,7 @@ for ($i = 0; $i < 6; $i++) {
                                 <img src="<?= htmlspecialchars($m['poster']) ?>" alt="<?= htmlspecialchars($m['title']) ?>">
                                 <div class="qb-movie-info">
                                     <span class="qb-movie-name"><?= htmlspecialchars($m['title']) ?></span>
-                                    <span class="qb-movie-meta">★ <?= htmlspecialchars($m['rating'] ?? '8.5') ?> • <?= htmlspecialchars($m['age_badge'] ?? 'T16') ?></span>
+                                    <span class="qb-movie-meta"><span class="material-symbols-outlined mi mi-fill" aria-hidden="true">star</span> <?= htmlspecialchars($m['rating'] ?? '8.5') ?> • <?= htmlspecialchars($m['age_badge'] ?? 'T16') ?></span>
                                 </div>
                             </button>
                         <?php endforeach; ?>

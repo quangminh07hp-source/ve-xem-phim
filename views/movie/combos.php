@@ -9,7 +9,7 @@ $comboItems = [
         'old_price' => 105000,
         'tag' => 'Bán chạy',
         'theme' => 'amber',
-        'icon' => '🍿🥤',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span><span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span>',
     ],
     [
         'id' => 'couple',
@@ -20,7 +20,7 @@ $comboItems = [
         'old_price' => 145000,
         'tag' => 'Dành cho 2 người',
         'theme' => 'rose',
-        'icon' => '🍿🥤🥤',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span><span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span><span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span>',
     ],
     [
         'id' => 'triple',
@@ -31,7 +31,7 @@ $comboItems = [
         'old_price' => 225000,
         'tag' => 'Nhóm bạn',
         'theme' => 'violet',
-        'icon' => '🍿🍿🥤',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span><span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span>',
     ],
     [
         'id' => 'popcorn_caramel',
@@ -42,7 +42,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Vị đặc trưng',
         'theme' => 'gold',
-        'icon' => '🍿',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span>',
     ],
     [
         'id' => 'popcorn_cheese',
@@ -53,7 +53,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => '',
         'theme' => 'yellow',
-        'icon' => '🧀🍿',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span>',
     ],
     [
         'id' => 'soft_drink',
@@ -64,7 +64,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => '',
         'theme' => 'sky',
-        'icon' => '🥤',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span>',
     ],
     [
         'id' => 'peach_tea',
@@ -75,7 +75,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Mới',
         'theme' => 'teal',
-        'icon' => '🍑🍹',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span><span class="material-symbols-outlined mi" aria-hidden="true">local_cafe</span>',
     ],
     [
         'id' => 'grilled_sausage',
@@ -86,7 +86,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Hot Food',
         'theme' => 'orange',
-        'icon' => '🌭',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span>',
     ],
     [
         'id' => 'french_fries',
@@ -97,7 +97,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Hot Food',
         'theme' => 'gold',
-        'icon' => '🍟',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span>',
     ],
     [
         'id' => 'fried_chicken',
@@ -108,7 +108,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Hot Food',
         'theme' => 'amber',
-        'icon' => '🍗',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span>',
     ],
     [
         'id' => 'cheese_sticks',
@@ -119,7 +119,7 @@ $comboItems = [
         'old_price' => 0,
         'tag' => 'Hot Food',
         'theme' => 'yellow',
-        'icon' => '🧀',
+        'icon' => '<span class="material-symbols-outlined mi" aria-hidden="true">restaurant</span>',
     ],
 ];
 ?>
@@ -192,42 +192,17 @@ $comboItems = [
         <!-- Khung tóm tắt giỏ combo bên phải -->
         <aside class="combo-cart-panel">
             <div class="combo-cart-card">
-                <h2 class="combo-cart-title">🛒 Đồ Ăn Đã Chọn</h2>
+                <h2 class="combo-cart-title"><span class="material-symbols-outlined mi" aria-hidden="true">shopping_cart</span> Đồ Ăn Đã Chọn</h2>
                 <p class="combo-cart-cinema">Rạp nhận: <strong id="cartCinemaName"><?= htmlspecialchars($cinemas[0]['name'] ?? 'MOFLIX Cinema') ?></strong></p>
-
-                <?php if (!empty($isLoggedIn)): ?>
-                    <div style="background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:8px 10px;font-size:0.82rem;margin-bottom:12px;">
-                        ⭐ <strong>Hạng <?= htmlspecialchars($loyalty['tier'] ?? 'Normal') ?>:</strong> Tự động <strong>giảm 10%</strong> bắp nước &amp; Hot Food Menu, tích <strong><?= (int)round(((float)($loyalty['combo_rate'] ?? 0.06)) * 100) ?>%</strong> M-Point.
-                    </div>
-                <?php else: ?>
-                    <div style="background:#f8fafc;border:1px solid #e2e8f0;color:#475569;border-radius:8px;padding:8px 10px;font-size:0.82rem;margin-bottom:12px;">
-                        <a href="index.php?action=login" class="about-link">Đăng nhập</a> để được <strong>giảm ngay 10%</strong> đặc quyền thành viên!
-                    </div>
-                <?php endif; ?>
-
-                <?php if (!empty($isTuesday)): ?>
-                    <div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:7px 10px;font-size:0.82rem;margin-bottom:12px;">
-                        🎉 <strong>Thứ 3 Amazing Day:</strong> Giảm thêm <strong>15.000đ</strong> cho đơn combo!
-                    </div>
-                <?php endif; ?>
 
                 <div class="combo-cart-items" id="comboCartItems">
                     <p class="combo-cart-empty">Chưa có đồ ăn nào được chọn. Nhấn <strong>+</strong> để thêm.</p>
-                </div>
-
-                <div id="comboDiscountRow" style="display:none;justify-content:space-between;font-size:0.86rem;color:#15803d;margin-top:10px;">
-                    <span>Ưu đãi thành viên</span>
-                    <strong id="comboDiscountVal">-0đ</strong>
                 </div>
 
                 <div class="combo-cart-total-row">
                     <span>Tổng thanh toán</span>
                     <strong id="comboCartTotal">0đ</strong>
                 </div>
-
-                <p id="comboPointPreview" style="display:none;font-size:0.8rem;color:#64748b;margin:-10px 0 12px;">
-                    + Tích lũy dự kiến: <strong id="comboPointVal" style="color:#ea580c;">0 M-Point</strong>
-                </p>
 
                 <button type="submit" form="comboCheckoutForm" class="btn-combo-confirm" id="btnConfirmCombo" disabled>
                     Xác nhận đặt
@@ -236,7 +211,7 @@ $comboItems = [
                     Đặt vé xem phim ngay →
                 </a>
                 <a href="index.php?action=combo_history" class="btn-combo-ticket">
-                    🍿 Lịch sử đồ ăn
+                    <span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span> Lịch sử đồ ăn
                 </a>
             </div>
         </aside>
@@ -305,24 +280,7 @@ $comboItems = [
         });
         html += '</ul>';
         cartItemsEl.innerHTML = html;
-
-        var discount = 0;
-        if (isMember) discount += Math.round(rawTotal * 0.10);
-        discount = Math.min(rawTotal, discount);
-        var finalTotal = Math.max(0, rawTotal - discount);
-
-        if (discountRowEl && discountValEl) {
-            discountRowEl.style.display = discount > 0 ? 'flex' : 'none';
-            discountValEl.textContent = '-' + fmtMoney(discount);
-        }
-        cartTotalEl.textContent = fmtMoney(finalTotal);
-        if (pointPreviewEl && pointValEl && isMember && finalTotal > 0) {
-            var pts = Math.round(finalTotal * comboPointRate);
-            pointPreviewEl.style.display = 'block';
-            pointValEl.textContent = pts.toLocaleString('vi-VN') + ' M-Point';
-        } else if (pointPreviewEl) {
-            pointPreviewEl.style.display = 'none';
-        }
+        cartTotalEl.textContent = fmtMoney(rawTotal);
         confirmBtn.disabled = false;
     }
 

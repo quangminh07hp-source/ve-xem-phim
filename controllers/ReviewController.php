@@ -5,15 +5,15 @@ class ReviewController {
 
     public function __construct() {
         $this->reviewModel = new ReviewModel();
-        $this->movieModel = new MovieModel();
+        $this->movieModel  = new MovieModel();
     }
 
-    // Danh sách bình luận phim (phân trang 1 - 3)
+    // 1. Trang danh sách bình luận / đánh giá phim
     public function index() {
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-        $type = trim($_GET['type'] ?? '');
+        $page   = (int)($_GET['page'] ?? 1);
+        $type   = trim($_GET['type'] ?? '');
         $status = trim($_GET['status'] ?? '');
-        $sort = trim($_GET['sort'] ?? 'newest');
+        $sort   = trim($_GET['sort'] ?? 'newest');
         if (!in_array($sort, ['newest', 'most_viewed', 'best_rated'], true)) {
             $sort = 'newest';
         }
@@ -23,25 +23,24 @@ class ReviewController {
             $this->movieModel->getMovies(null, null, '', 'coming_soon')
         );
 
-        $result = $this->reviewModel->getReviews($page, $type, $status, $sort, $allMovies);
-        $reviews = $result['items'];
-        $page = $result['page'];
-        $totalPages = $result['total_pages'];
-
-        $genres = $this->movieModel->getGenres();
+        $result        = $this->reviewModel->getReviews($page, $type, $status, $sort, $allMovies);
+        $reviews       = $result['items'];
+        $page          = $result['page'];
+        $totalPages    = $result['total_pages'];
+        $genres        = $this->movieModel->getGenres();
         $sidebarMovies = $this->movieModel->getRandomSidebarMovies(0, 3);
 
-        $db = Database::getConnection();
+        $db            = Database::getConnection();
         $isAdminViewer = $this->isAdminViewer();
-        $userId = (!$isAdminViewer && !empty($_SESSION['user']['id'])) ? (int)$_SESSION['user']['id'] : null;
-        $likeStats = $this->reviewModel->getLikeStats($db, $userId);
+        $userId        = (!$isAdminViewer && !empty($_SESSION['user']['id'])) ? (int)$_SESSION['user']['id'] : null;
+        $likeStats     = $this->reviewModel->getLikeStats($db, $userId);
 
         require __DIR__ . '/../views/layout/header.php';
         require __DIR__ . '/../views/review/index.php';
         require __DIR__ . '/../views/layout/footer.php';
     }
 
-    // Chi tiết 1 bài bình luận
+    // 2. Trang chi tiết 1 bài đánh giá phim
     public function detail() {
         $review = $this->reviewModel->getReviewById($_GET['id'] ?? 0);
         if (!$review) {
@@ -49,21 +48,20 @@ class ReviewController {
             exit;
         }
 
-        $genres = $this->movieModel->getGenres();
+        $genres        = $this->movieModel->getGenres();
         $sidebarMovies = $this->movieModel->getRandomSidebarMovies(0, 3);
-        $otherReviews = $this->reviewModel->getOtherReviews($review['id'], 4);
-
-        $db = Database::getConnection();
+        $otherReviews  = $this->reviewModel->getOtherReviews($review['id'], 4);
+        $db            = Database::getConnection();
         $isAdminViewer = $this->isAdminViewer();
-        $userId = (!$isAdminViewer && !empty($_SESSION['user']['id'])) ? (int)$_SESSION['user']['id'] : null;
-        $likeStats = $this->reviewModel->getLikeStats($db, $userId);
+        $userId        = (!$isAdminViewer && !empty($_SESSION['user']['id'])) ? (int)$_SESSION['user']['id'] : null;
+        $likeStats     = $this->reviewModel->getLikeStats($db, $userId);
 
         require __DIR__ . '/../views/layout/header.php';
         require __DIR__ . '/../views/review/detail.php';
         require __DIR__ . '/../views/layout/footer.php';
     }
 
-    // Khách hàng ấn thích bài bình luận (tối đa 1 lần / phim, không bỏ thích, Super Admin chỉ xem)
+    // 3. Thả tim (Thích) bài đánh giá phim
     public function like() {
         header('Content-Type: application/json; charset=utf-8');
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -71,16 +69,14 @@ class ReviewController {
             echo json_encode(['ok' => false, 'message' => 'Phương thức không hợp lệ.']);
             exit;
         }
-
         if ($this->isAdminViewer()) {
             http_response_code(403);
-            echo json_encode(['ok' => false, 'message' => 'Tài khoản quản trị chỉ được xem, không được ấn thích của khách hàng.']);
+            echo json_encode(['ok' => false, 'message' => 'Tài khoản quản trị chỉ được xem.']);
             exit;
         }
-
         if (empty($_SESSION['user']['id'])) {
             http_response_code(401);
-            echo json_encode(['ok' => false, 'message' => 'Vui lòng đăng nhập tài khoản khách hàng để thích bài viết.']);
+            echo json_encode(['ok' => false, 'message' => 'Vui lòng đăng nhập để thích bài viết.']);
             exit;
         }
 
@@ -91,20 +87,12 @@ class ReviewController {
             exit;
         }
 
-        $db = Database::getConnection();
-        $count = $this->reviewModel->addCustomerLike($db, $reviewId, (int)$_SESSION['user']['id']);
+        $count = $this->reviewModel->addCustomerLike(Database::getConnection(), $reviewId, (int)$_SESSION['user']['id']);
         echo json_encode(['ok' => true, 'count' => $count, 'liked' => true]);
         exit;
     }
 
     private function isAdminViewer(): bool {
-        if (!empty($_SESSION['admin_id'])) {
-            return true;
-        }
-        if (!empty($_SESSION['user']) && (int)($_SESSION['user']['role_id'] ?? 4) !== 4) {
-            return true;
-        }
-        return false;
+        return !empty($_SESSION['admin_id']) || (!empty($_SESSION['user']) && (int)($_SESSION['user']['role_id'] ?? 4) !== 4);
     }
 }
-

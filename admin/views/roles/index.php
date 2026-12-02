@@ -1,7 +1,7 @@
 <div class="grid grid-4">
     <?php foreach ($roles as $r): ?>
         <div class="card stat-card">
-            <div class="stat-icon">🔐</div>
+            <div class="stat-icon"><span class="material-symbols-outlined mi" aria-hidden="true">lock</span></div>
             <div>
                 <div class="stat-label"><?= e($r['name']) ?> (<?= e($r['code']) ?>)</div>
                 <div class="stat-value"><?= (int)$r['user_count'] ?> <small class="muted" style="font-size:.85rem">tài khoản</small></div>

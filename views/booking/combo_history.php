@@ -1,6 +1,6 @@
 <section class="history-section">
     <div class="section-header">
-        <h2>🍿 Lịch Sử Đồ Ăn &amp; Combo Đã Đặt</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span> Lịch Sử Đồ Ăn &amp; Combo Đã Đặt</h2>
         <span class="badge-count">Tổng cộng <?= count($comboOrders) ?> đơn đồ ăn</span>
     </div>
 
@@ -30,11 +30,11 @@
                             <span class="status-badge" style="<?= $badgeStyle ?>"><?= htmlspecialchars($pStatus) ?></span>
                         </div>
                         <h3><?= htmlspecialchars($co['combos_text']) ?></h3>
-                        <p><strong>🏢 Rạp nhận:</strong> <?= htmlspecialchars($co['cinema_name']) ?></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">apartment</span> Rạp nhận:</strong> <?= htmlspecialchars($co['cinema_name']) ?></p>
                         <?php if ((int)$co['discount_amount'] > 0): ?>
-                            <p><strong>🎁 Ưu đãi thành viên (-10%):</strong> -<?= number_format((int)$co['discount_amount'], 0, ',', '.') ?>đ</p>
+                            <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">redeem</span> Ưu đãi thành viên (-10%):</strong> -<?= number_format((int)$co['discount_amount'], 0, ',', '.') ?>đ</p>
                         <?php endif; ?>
-                        <p><strong>💳 Phương thức:</strong> VietQR (Chuyển khoản 24/7) | <strong>Ngày đặt:</strong> <?= date('H:i d/m/Y', strtotime($co['created_at'])) ?></p>
+                        <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">credit_card</span> Phương thức:</strong> VietQR (Chuyển khoản 24/7) | <strong>Ngày đặt:</strong> <?= date('H:i d/m/Y', strtotime($co['created_at'])) ?></p>
                     </div>
                     <div class="history-right">
                         <div class="price-big"><?= number_format((int)$co['total_price'], 0, ',', '.') ?>đ</div>

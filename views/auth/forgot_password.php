@@ -1,6 +1,6 @@
 <div class="auth-wrapper">
     <div class="auth-card">
-        <h2>🔑 Quên Mật Khẩu</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">key</span> Quên Mật Khẩu</h2>
         <p class="auth-sub">
             <?= ($step === 1) ? 'Nhập email tài khoản của bạn để nhận mã xác nhận' : 'Nhập mã xác nhận đã gửi tới email và đặt mật khẩu mới' ?>
         </p>

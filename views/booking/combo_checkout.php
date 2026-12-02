@@ -11,14 +11,14 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
 <div class="checkout-layout">
     <!-- Cột trái: Thanh toán trực tuyến VietQR -->
     <div class="payment-panel">
-        <h2>💳 Thanh Toán Trực Tuyến (Online Payment)</h2>
+        <h2><span class="material-symbols-outlined mi" aria-hidden="true">credit_card</span> Thanh Toán Trực Tuyến (Online Payment)</h2>
         <p class="auth-sub">Vui lòng quét mã VietQR hoặc chuyển khoản đúng nội dung để hoàn tất đặt Combo Bắp Nước</p>
 
         <div class="payment-methods">
             <label class="payment-option active">
                 <input type="radio" name="payment_method" value="VietQR" checked>
                 <div class="pm-info">
-                    <strong>🏦 Quét mã VietQR - Chuyển khoản 24/7</strong>
+                    <strong><span class="material-symbols-outlined mi" aria-hidden="true">account_balance</span> Quét mã VietQR - Chuyển khoản 24/7</strong>
                 </div>
             </label>
         </div>
@@ -34,7 +34,7 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
                          onerror="if(!this.dataset.fallback){this.dataset.fallback=1; this.src='assets/qr_sample.jpg';}" />
                 </div>
                 <div class="qr-countdown-box" style="margin-top:10px;padding:8px 12px;border-radius:6px;background:#fff7ed;border:1px solid #fed7aa;color:#0f172a;font-size:0.88rem;text-align:center;">
-                    ⏱ Thời gian giữ mã: <strong id="qrCountdown" style="color:#ea580c;font-size:0.98rem;">02:00</strong>
+                    <span class="material-symbols-outlined mi" aria-hidden="true">timer</span> Thời gian giữ mã: <strong id="qrCountdown" style="color:#ea580c;font-size:0.98rem;">02:00</strong>
                 </div>
             </div>
 
@@ -53,7 +53,7 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
                     <div class="field-label">Số tài khoản:</div>
                     <div class="field-val-row">
                         <strong class="highlight-val"><?= $bankAccount ?></strong>
-                        <button type="button" class="btn-copy-chip" onclick="copyValue('<?= $bankAccount ?>', this)">📋 Sao chép</button>
+                        <button type="button" class="btn-copy-chip" onclick="copyValue('<?= $bankAccount ?>', this)"><span class="material-symbols-outlined mi" aria-hidden="true">content_copy</span> Sao chép</button>
                     </div>
                 </div>
 
@@ -66,7 +66,7 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
                     <div class="field-label">Số tiền thanh toán:</div>
                     <div class="field-val-row">
                         <strong class="highlight-val text-orange"><?= number_format($amount, 0, ',', '.') ?> VNĐ</strong>
-                        <button type="button" class="btn-copy-chip" onclick="copyValue('<?= $amount ?>', this)">📋 Sao chép</button>
+                        <button type="button" class="btn-copy-chip" onclick="copyValue('<?= $amount ?>', this)"><span class="material-symbols-outlined mi" aria-hidden="true">content_copy</span> Sao chép</button>
                     </div>
                 </div>
 
@@ -74,13 +74,13 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
                     <div class="field-label">Nội dung chuyển khoản (bắt buộc):</div>
                     <div class="memo-value-wrapper">
                         <code class="memo-code"><?= htmlspecialchars($transferContent) ?></code>
-                        <button type="button" class="btn-copy-chip btn-copy-memo" data-copy="<?= htmlspecialchars($transferContent, ENT_QUOTES) ?>" onclick="copyValue(this.dataset.copy, this)">📋 Sao chép nội dung</button>
+                        <button type="button" class="btn-copy-chip btn-copy-memo" data-copy="<?= htmlspecialchars($transferContent, ENT_QUOTES) ?>" onclick="copyValue(this.dataset.copy, this)"><span class="material-symbols-outlined mi" aria-hidden="true">content_copy</span> Sao chép nội dung</button>
                     </div>
-                    <small class="memo-note">⚠️ Quý khách vui lòng nhập chính xác nội dung chuyển khoản để hệ thống xác nhận đơn combo.</small>
+                    <small class="memo-note"><span class="material-symbols-outlined mi" aria-hidden="true">warning</span> Quý khách vui lòng nhập chính xác nội dung chuyển khoản để hệ thống xác nhận đơn combo.</small>
                 </div>
 
                 <div class="qr-hint-alert">
-                    ⚡ <strong>Mẹo quét nhanh:</strong> Mở App ngân hàng bất kỳ (MB Bank, Vietcombank, Techcombank, MoMo...), chọn <em>Quét QR</em>, mọi thông tin trên sẽ được điền tự động.
+                    <span class="material-symbols-outlined mi" aria-hidden="true">bolt</span> <strong>Mẹo quét nhanh:</strong> Mở App ngân hàng bất kỳ (MB Bank, Vietcombank, Techcombank, MoMo...), chọn <em>Quét QR</em>, mọi thông tin trên sẽ được điền tự động.
                 </div>
             </div>
         </div>
@@ -95,17 +95,17 @@ $vietqrCardUrl = "https://img.vietqr.io/image/ICB-{$bankAccount}-compact2.png?am
     <!-- Cột phải: Chi tiết hóa đơn combo -->
     <div class="booking-summary-panel">
         <div class="summary-card">
-            <h3>🧾 Chi Tiết Hóa Đơn Combo</h3>
+            <h3><span class="material-symbols-outlined mi" aria-hidden="true">receipt_long</span> Chi Tiết Hóa Đơn Combo</h3>
             <hr>
-            <p><strong>👤 Khách hàng:</strong> <?= htmlspecialchars($_SESSION['user']['fullname']) ?></p>
+            <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">person</span> Khách hàng:</strong> <?= htmlspecialchars($_SESSION['user']['fullname']) ?></p>
             <?php if (!empty($_SESSION['user']['phone'])): ?>
-                <p><strong>📞 Số điện thoại:</strong> <?= htmlspecialchars($_SESSION['user']['phone']) ?></p>
+                <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">call</span> Số điện thoại:</strong> <?= htmlspecialchars($_SESSION['user']['phone']) ?></p>
             <?php endif; ?>
-            <p><strong>📧 Email:</strong> <?= htmlspecialchars($_SESSION['user']['email']) ?></p>
+            <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">mail</span> Email:</strong> <?= htmlspecialchars($_SESSION['user']['email']) ?></p>
             <hr>
-            <p><strong>🏢 Rạp nhận:</strong> <?= htmlspecialchars($pending['cinema_name']) ?></p>
-            <p><strong>🍿 Món đã chọn:</strong> <?= htmlspecialchars($pending['combos_text']) ?></p>
-            <p style="color:#15803d;font-size:0.86rem;"><strong>🎁 Ưu đãi thành viên (-10%):</strong> -<?= number_format((int)$pending['discount_amount'], 0, ',', '.') ?>đ</p>
+            <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">apartment</span> Rạp nhận:</strong> <?= htmlspecialchars($pending['cinema_name']) ?></p>
+            <p><strong><span class="material-symbols-outlined mi" aria-hidden="true">fastfood</span> Món đã chọn:</strong> <?= htmlspecialchars($pending['combos_text']) ?></p>
+            <p style="color:#15803d;font-size:0.86rem;"><strong><span class="material-symbols-outlined mi" aria-hidden="true">redeem</span> Ưu đãi thành viên (-10%):</strong> -<?= number_format((int)$pending['discount_amount'], 0, ',', '.') ?>đ</p>
             <hr>
             <p class="total-line"><strong>Tổng thanh toán:</strong> <span class="price-big"><?= number_format($amount, 0, ',', '.') ?>đ</span></p>
         </div>
@@ -133,7 +133,7 @@ function fallbackCopy(text, btn) {
 }
 function showCopied(btn) {
     const orig = btn.innerHTML;
-    btn.innerHTML = '✓ Đã chép!';
+    btn.innerHTML = '<span class="material-symbols-outlined mi" aria-hidden="true">check</span> Đã chép!';
     btn.classList.add('copied');
     setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
 }

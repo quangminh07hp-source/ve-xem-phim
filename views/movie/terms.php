@@ -51,7 +51,7 @@
             <div class="about-section-block">
                 <h2>5. Thông Tin Phim, Lịch Chiếu &amp; Hỗ Trợ</h2>
                 <p>
-                    MOFLIX luôn nỗ lực cung cấp thông tin chính xác, cập nhật và đa chiều về lịch chiếu, thông tin phim cũng như các <a href="index.php?action=promotions" class="about-link">Chương trình khuyến mãi</a>. Nếu mã vé điện tử bạn nhận được không tương ứng với suất chiếu hoặc vị trí chỗ ngồi bạn đã chọn khi đặt, vui lòng liên hệ ngay với bộ phận hỗ trợ qua <a href="index.php?open_chat=1" class="about-link">Chatbot AI</a> hoặc gửi phản hồi tại mục <a href="index.php?action=feedback" class="about-link">Góp Ý</a> để được xử lý kịp thời. MOFLIX không chịu trách nhiệm liên quan đến mức độ yêu thích hay cảm nhận chủ quan của bạn đối với chất lượng nghệ thuật của bộ phim.
+                    MOFLIX luôn nỗ lực cung cấp thông tin chính xác, cập nhật và đa chiều về lịch chiếu và thông tin phim. Nếu mã vé điện tử bạn nhận được không tương ứng với suất chiếu hoặc vị trí chỗ ngồi bạn đã chọn khi đặt, vui lòng liên hệ ngay với bộ phận hỗ trợ qua <a href="index.php?open_chat=1" class="about-link">Chatbot AI</a> hoặc gửi phản hồi tại mục <a href="index.php?action=feedback" class="about-link">Góp Ý</a> để được xử lý kịp thời. MOFLIX không chịu trách nhiệm liên quan đến mức độ yêu thích hay cảm nhận chủ quan của bạn đối với chất lượng nghệ thuật của bộ phim.
                 </p>
             </div>
 

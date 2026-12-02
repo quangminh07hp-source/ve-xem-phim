@@ -78,7 +78,7 @@ $heroFallback = $ytId
         </div>
 
         <div class="detail-rating-row">
-            <span class="detail-rating-star">★</span>
+            <span class="detail-rating-star"><span class="material-symbols-outlined mi mi-fill" aria-hidden="true">star</span></span>
             <span class="detail-rating-score"><?= htmlspecialchars($movie['rating'] ?? '8.5') ?></span>
             <span class="detail-rating-votes">(<?= (int)($movie['votes'] ?? 150) ?> votes)</span>
         </div>
@@ -276,7 +276,7 @@ $regionsList = array_keys($regionsList);
                              alt="<?= htmlspecialchars($sm['title']) ?>"
                              loading="lazy">
                         <div class="detail-sidebar-badges">
-                            <span class="ds-rating">★ <?= htmlspecialchars($sm['rating'] ?? '8.5') ?></span>
+                            <span class="ds-rating"><span class="material-symbols-outlined mi mi-fill" aria-hidden="true">star</span> <?= htmlspecialchars($sm['rating'] ?? '8.5') ?></span>
                             <span class="ds-age"><?= htmlspecialchars($sm['age_badge'] ?? 'T16') ?></span>
                         </div>
                         <div class="detail-sidebar-hover">

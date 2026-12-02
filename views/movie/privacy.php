@@ -26,7 +26,7 @@
                 <p>MOFLIX thu thập thông tin cá nhân của thành viên nhằm phục vụ cho các mục đích chính đáng sau:</p>
                 <ul class="about-commit-list">
                     <li>
-                        <strong>Duy trì tài khoản &amp; Tích điểm:</strong> Khởi tạo, xác thực và duy trì tài khoản thành viên, bao gồm việc áp dụng các hạng thẻ thân thiết và <a href="index.php?action=promotions" class="about-link">Chương Trình Khuyến Mãi</a> đi kèm.
+                        <strong>Duy trì tài khoản:</strong> Khởi tạo, xác thực và duy trì tài khoản người dùng trên hệ thống MOFLIX.
                     </li>
                     <li>
                         <strong>Xử lý đặt vé &amp; Thanh toán:</strong> Dựa trên thông tin thành viên cung cấp để xuất mã vé điện tử, xác nhận ghế ngồi và gửi thông báo giao dịch thành công.

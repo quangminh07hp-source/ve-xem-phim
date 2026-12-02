@@ -19,40 +19,14 @@
                 </div>
             </div>
 
-            <!-- 2 -->
-            <div class="faq-item">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Quyền lợi tương ứng của từng hạng thành viên là gì?</span>
-                    <span class="faq-chevron" aria-hidden="true">▾</span>
-                </button>
-                <div class="faq-answer">
-                    <ul>
-                        <li><strong>Normal:</strong> Tích lũy 5% giá trị vé &amp; 6% bắp nước vào điểm M-Point; giảm 10% toàn bộ combo bắp nước thành viên.</li>
-                        <li><strong>VIP:</strong> Tích lũy 7% giá trị vé &amp; 8% bắp nước; tặng voucher vé 2D tiêu chuẩn/đặc biệt, bắp ngọt size lớn và ưu đãi giảm giá định kỳ tại <a href="index.php?action=promotions" class="about-link">Chương trình khuyến mãi</a>.</li>
-                        <li><strong>Platinum (V-VIP):</strong> Tích lũy 10% giá trị vé &amp; 12% bắp nước; tặng nhiều voucher vé 2D tiêu chuẩn/đặc biệt, combo bắp nước, quà lưu niệm phiên bản giới hạn và ưu tiên tham gia suất chiếu sớm (Sneak Show).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 3 -->
-            <div class="faq-item">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Làm thế nào để duy trì hạn mức VIP / Platinum (V-VIP)?</span>
-                    <span class="faq-chevron" aria-hidden="true">▾</span>
-                </button>
-                <div class="faq-answer">
-                    <p>Hạng thẻ được xét duyệt và duy trì dựa trên tổng chi tiêu trong chu kỳ 12 tháng. Để giữ hạng cho năm tiếp theo, bạn cần đạt mức chi tiêu tối thiểu tương ứng của hạng thẻ đó (từ 2.500.000 VNĐ cho VIP và từ 6.000.000 VNĐ cho Platinum (V-VIP)) trong năm hiện tại.</p>
-                </div>
-            </div>
-
             <!-- 4 -->
             <div class="faq-item">
                 <button type="button" class="faq-question" aria-expanded="false">
-                    <span>Tài khoản thành viên MOFLIX có hết hạn sử dụng không?</span>
+                    <span>Tài khoản MOFLIX có hết hạn sử dụng không?</span>
                     <span class="faq-chevron" aria-hidden="true">▾</span>
                 </button>
                 <div class="faq-answer">
-                    <p>Tài khoản thành viên tại MOFLIX có giá trị sử dụng vĩnh viễn và không thu phí duy trì. Tuy nhiên, điểm thưởng tích lũy trong năm sẽ được reset (làm mới) vào ngày 31/12 hàng năm nếu chưa được sử dụng.</p>
+                    <p>Tài khoản tại MOFLIX có giá trị sử dụng vĩnh viễn và không thu phí duy trì.</p>
                 </div>
             </div>
 
